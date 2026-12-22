@@ -1,64 +1,398 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mir Aslam Trips</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>MA Trips</title>
 <meta name="theme-color" content="#0f3d5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MA Trips">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-html,body{margin:0;height:100%;background:#0f3d5e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef3f7;opacity:0;transition:opacity .3s}
-#app.on{opacity:1}
-.splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;background:linear-gradient(160deg,#0f3d5e,#1a5a85);text-align:center;padding:24px;transition:opacity .3s;z-index:5}
-.splash.off{opacity:0;pointer-events:none}
-.splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px #0006}
-.splash h1{margin:6px 0 0;font-size:22px}.splash p{margin:0;opacity:.85;font-size:15px}
-.ur{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;direction:rtl;display:block;font-size:16px;line-height:2}
-.dots{display:flex;gap:6px;margin-top:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#f6c445;animation:b 1s infinite}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes b{50%{transform:translateY(-7px);opacity:.5}}
-.btn{border:0;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:800;background:#16a05a;color:#fff;box-shadow:0 4px 0 #0e8a4b;margin-top:8px}
-.bar{position:fixed;left:10px;right:10px;bottom:12px;z-index:6;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0005;padding:12px 14px;display:none;align-items:center;gap:12px}
-.bar.on{display:flex}.bar img{width:42px;height:42px;border-radius:11px}.bar div{flex:1;font-size:14px;color:#16222c;font-weight:600}
-.bar .btn{margin:0;padding:10px 14px;font-size:15px;box-shadow:none}.bar .x{border:0;background:none;font-size:20px;color:#8a98a4}
-</style>
 <script src="link.js"></script>
+
+<style>
+:root{--navy:#0f3d5e;--navy2:#1a5a85;--green:#16a05a;--green2:#0e8a4b;--red:#d93838;--amber:#e69a12;--bg:#eef3f7;--card:#fff;--ink:#16222c;--mut:#65737e;--line:#d8e1e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 18px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0003}
+.top .t{font-size:13px;letter-spacing:.12em;opacity:.8;font-weight:700}
+.top .n{font-size:21px;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.top .n small{font-size:14px;font-weight:600;opacity:.85;background:#ffffff26;padding:4px 10px;border-radius:20px}
+.top .back{background:#ffffff26;border:0;color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+main{padding:14px;max-width:560px;margin:0 auto 90px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0001,0 4px 14px #0f3d5e0d}
+h3{margin:0 0 12px;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:10px}
+h3 .num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:inline-grid;place-items:center;font-size:15px;flex:none}
+h3.done .num{background:var(--green)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;color:#fff;background:var(--green);box-shadow:0 4px 0 var(--green2);cursor:pointer}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--green2)}
+.big.navy{background:var(--navy);box-shadow:0 4px 0 #082a42}
+.big.ghost{background:#fff;color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.big:disabled{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;min-width:64px;text-align:center;cursor:pointer}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.routes .chip{text-align:left;font-size:15px;padding:12px}
+.more{margin-top:8px;background:none;border:0;color:var(--navy2);font-weight:700;padding:6px 0}
+.inp{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:21px;font-weight:700;letter-spacing:.06em;background:#fbfdff;outline:none}
+.inp:focus{border-color:var(--navy2);background:#fff}
+.crow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.crow .inp{flex:1;text-transform:uppercase}
+.st{font-size:14px;font-weight:700;margin:0 0 12px 4px;min-height:18px}
+.st.ok{color:var(--green)}.st.bad{color:var(--red)}.st.mid{color:var(--mut)}
+.ok .inp,.inp.ok{border-color:var(--green)}
+.bad .inp,.inp.bad{border-color:var(--red);background:#fff5f5}
+.t40{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;font-weight:800;font-size:14px;white-space:nowrap}
+.t40.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.x{border:0;background:#f0f3f6;border-radius:12px;width:46px;height:52px;font-size:20px;color:var(--mut)}
+.add{width:100%;border:2px dashed #b8c6d1;background:none;border-radius:14px;padding:12px;font-weight:700;color:var(--navy2)}
+.trp{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:#fbfdff;overflow:hidden;margin-bottom:6px}
+.trp b{padding:0 6px 0 14px;font-size:21px;color:var(--mut)}
+.trp input{border:0;flex:1;padding:14px 14px 14px 0;font-size:21px;font-weight:700;background:none;outline:none;letter-spacing:.06em;min-width:0}
+.trp.ok{border-color:var(--green)}.trp.bad{border-color:var(--red)}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px 4px;text-transform:uppercase;letter-spacing:.05em}
+.truckline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.truckline select{border:2px solid var(--line);border-radius:12px;padding:10px;font-weight:700;background:#fff;max-width:60%}
+.notice{border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px;margin-bottom:12px}
+.notice.a{background:#fff4dd;color:#8a5a00}.notice.r{background:#ffe9e9;color:#a11d1d}.notice.g{background:#e3f6ec;color:#0b6b3a}.notice.b{background:#e6f0f8;color:var(--navy)}
+.trip{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.trip .l1{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.trip .l2{color:var(--mut);font-size:14px;margin-top:4px;word-break:break-all}
+.pill{font-size:12px;font-weight:800;border-radius:20px;padding:3px 10px;white-space:nowrap;align-self:flex-start}
+.p-NEW{background:#e6f0f8;color:var(--navy)}.p-OK{background:#e3f6ec;color:#0b6b3a}.p-CHG{background:#fff4dd;color:#8a5a00}.p-REJ{background:#ffe9e9;color:#a11d1d}.p-CXL{background:#eceff2;color:#6b7680}.p-Q{background:#fde8c8;color:#8a5a00}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:17px}
+.sum span{color:var(--mut);font-weight:600}.sum b{word-break:break-all}
+.pinbox{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.pinbox i{width:22px;height:22px;border-radius:50%;border:3px solid var(--navy);display:block}
+.pinbox i.f{background:var(--navy)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{border:0;background:#fff;border-radius:16px;padding:18px 0;font-size:26px;font-weight:800;box-shadow:0 2px 0 #c9d4dc}
+.pad button:active{background:#e6eef4}
+.sel{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:19px;font-weight:700;background:#fff}
+.center{text-align:center}
+.okbig{font-size:80px;line-height:1;margin:20px 0 8px;color:var(--green)}
+.dlg{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.dlg.on{display:flex}
+.dlg .box{background:#fff;border-radius:22px 22px 0 0;padding:22px 18px 26px;width:100%;max-width:560px;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.dlg h4{margin:0 0 8px;font-size:20px}
+.dlg p{margin:0 0 16px;color:#3d4a54}
+.dlg .btns{display:grid;gap:10px}
+.toast{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:#16222c;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:60;display:none;max-width:92vw;text-align:center}
+.spin{position:fixed;inset:0;background:#ffffffb0;display:none;place-items:center;z-index:70;font-weight:800;color:var(--navy);font-size:18px}
+.spin.on{display:grid}
+.spin div:before{content:"";display:block;margin:0 auto 12px;width:44px;height:44px;border-radius:50%;border:5px solid #cfdbe4;border-top-color:var(--navy);animation:r 0.8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.hide{display:none!important}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:18px}
+
+/* ---- trip form v2 ---- */
+.fx{background:#fff;border-radius:20px;box-shadow:0 1px 2px #0f3d5e14,0 8px 24px #0f3d5e12;overflow:hidden;margin-bottom:14px}
+.fx .sec{padding:14px 16px;border-top:1px solid #edf1f4}
+.fx .sec:first-child{border-top:0}
+.fx .hd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b6b78;margin-bottom:8px}
+.fx .hd .n{width:20px;height:20px;border-radius:7px;background:#e6eef5;color:var(--navy);display:inline-grid;place-items:center;font-size:11px;letter-spacing:0}
+.fx .hd.ok .n{background:var(--green);color:#fff}
+.fx .hd .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--mut);font-size:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.g2>*,.fld{min-width:0}
+.fld{position:relative}
+.fld select,.fld input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;font-size:16px;font-weight:650;background:#f8fafc;outline:none;-webkit-appearance:none;appearance:none;color:var(--ink)}
+.fld select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#6b7b88 50%),linear-gradient(135deg,#6b7b88 50%,transparent 50%);background-position:calc(100% - 18px) 22px,calc(100% - 13px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.fld select:focus,.fld input:focus{border-color:var(--navy2);background-color:#fff;box-shadow:0 0 0 3px #1a5a8522}
+.fld select.empty{color:#8a98a4;font-weight:500}
+.cap{font-size:11px;font-weight:700;color:var(--mut);margin:0 0 5px 2px}
+.seg{display:flex;background:#eef2f6;border-radius:13px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;height:42px;font-size:15px;font-weight:700;color:#4d5d6a}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px #0f3d5e30}
+.ct{display:flex;gap:8px;align-items:center}
+.ct .box{flex:1;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:13px;background:#f8fafc;height:52px;overflow:hidden}
+.ct .box span{width:30px;text-align:center;font-size:12px;font-weight:800;color:#8a98a4;border-right:1px solid var(--line);height:100%;display:grid;place-items:center;background:#f1f5f8}
+.ct .box input{flex:1;border:0;background:none;outline:none;height:100%;padding:0 12px;font:600 18px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;min-width:0;color:var(--ink)}
+.ct .box i{font-style:normal;width:30px;text-align:center;font-size:17px}
+.ct.ok .box{border-color:#5cc08b;background:#f4fbf7}.ct.bad .box{border-color:#e46b6b;background:#fff6f6}
+.ct .t40{height:52px;border-radius:13px;padding:0 10px;font-size:12px;border:1.5px solid var(--line)}
+.ct .x{height:52px;width:42px;border-radius:13px;font-size:16px}
+.msg{font-size:12.5px;font-weight:650;margin:5px 0 10px 4px;min-height:15px}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}.msg.mid{color:var(--mut)}
+.lnk{border:0;background:none;color:var(--navy2);font-weight:700;font-size:14px;padding:4px 2px}
+.tp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:13px;background:#f8fafc;height:52px;overflow:hidden}
+.tp b{padding:0 2px 0 14px;font:700 17px ui-monospace,Menlo,Consolas,monospace;color:#8a98a4}
+.tp input{flex:1;border:0;background:none;outline:none;height:100%;font:600 18px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;min-width:0;color:var(--ink)}
+.tp.ok{border-color:#5cc08b;background:#f4fbf7}.tp.bad{border-color:#e46b6b}
+.note{width:100%;height:46px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;font-size:15px;background:#f8fafc;outline:none}
+.sendbar{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,var(--bg) 30%)}
+.big{font-size:18px;padding:16px;border-radius:15px}
+
+/* ---- v3: professional look + Urdu ---- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&display=swap');
+.ur{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic','Jameel Noori Nastaleeq',serif;direction:rtl;unicode-bidi:isolate;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.9}
+.hd .ur,.hd .r{white-space:nowrap}
+.cap .ur,.hd .ur{font-size:11.5px;color:#7b8a96;margin-left:6px}
+.top{padding:14px 16px 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f6c445,#e69a12);color:#0f3d5e;font-weight:900;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px #0004;flex:none}
+.brand .bt{font-size:11px;letter-spacing:.14em;opacity:.8;font-weight:800}
+.brand .bn{font-size:19px;font-weight:800;line-height:1.2}
+.brand .bn .ur{font-size:13px;opacity:.85;margin-left:6px}
+.who{margin-left:auto;text-align:right}
+.who .tk{display:inline-block;background:#ffffff26;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-2px 0 14px}
+.tile{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 1px 2px #0f3d5e14,0 6px 16px #0f3d5e0f}
+.tile b{display:block;font-size:24px;line-height:1.1;color:var(--navy)}
+.tile span{font-size:11px;font-weight:700;color:var(--mut)}
+.tile .ur{display:block;font-size:10.5px;color:#93a1ac;line-height:1.6}
+.act{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:14px}
+.act .big{flex-direction:column;gap:2px;padding:14px 10px}
+.act .big .ur{font-size:13px;opacity:.9;font-weight:500}
+.act .big.ghost{font-size:15px}
+.ann{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#fff7e0,#ffefc2);border:1px solid #f3d27a;color:#6b4a00;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-weight:600;font-size:14.5px}
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:4px 4px 8px}
+.sect b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5b6b78}
+.trip{position:relative;padding-left:18px;overflow:hidden}
+.trip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bar,#c9d6e0)}
+.trip .l2{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.scan{display:flex;align-items:center;gap:14px;width:100%;border:2px dashed #9fb4c6;background:linear-gradient(135deg,#f5f9fc,#eaf2f8);border-radius:18px;padding:14px 16px;text-align:left;color:var(--navy)}
+.scan .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.scan b{display:block;font-size:16px}.scan small{color:var(--mut);font-weight:600}
+.scan .ur{display:block;font-size:13px;color:#4d6273;line-height:1.7}
+.shot{display:flex;gap:12px;align-items:center;background:#f4fbf7;border:1.5px solid #9fdcbb;border-radius:16px;padding:10px}
+.shot img{width:64px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #cfe9db}
+.shot .t{flex:1;font-size:13.5px;font-weight:600;color:#0b6b3a}
+.shot .t small{display:block;color:#5b6b78;font-weight:600;margin-top:3px}
+.shot button{border:0;background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;color:var(--navy);box-shadow:0 1px 2px #0002}
+.filled{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 3px #16a05a88}100%{box-shadow:0 0 0 0 #16a05a00}}
+.login-hero{text-align:center;padding:26px 0 10px;color:#fff}
+.login-hero .logo{width:64px;height:64px;font-size:24px;margin:0 auto 10px;border-radius:18px}
+.okbig{font-size:64px}
+</style>
 </head>
 <body>
-<div class="splash" id="sp">
-  <img src="icon-192.png" alt="">
-  <h1>Mir Aslam Trips</h1>
-  <p id="msg">Loading…<span class="ur">لوڈ ہو رہا ہے</span></p>
-  <div class="dots" id="dots"><i></i><i></i><i></i></div>
-  <button class="btn" id="retry" style="display:none">↻ Try again · دوبارہ</button>
-</div>
-<iframe id="app" title="Mir Aslam Trips" allow="camera; clipboard-write"></iframe>
-<div class="bar" id="bar"><img src="icon-192.png" alt=""><div>Install the app on this phone<span class="ur" style="font-size:13px">ایپ فون میں انسٹال کریں</span></div><button class="btn" id="inst">Install</button><button class="x" id="bx">✕</button></div>
+<div id="app"></div>
+<div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="spin" id="spin"><div id="spinTxt">Please wait…</div></div>
 <script>
-var url=(window.APP_URL||'').trim(),sp=document.getElementById('sp'),fr=document.getElementById('app'),msg=document.getElementById('msg'),rt=document.getElementById('retry'),dots=document.getElementById('dots'),timer;
-function show(t,ur){msg.innerHTML='';msg.appendChild(document.createTextNode(t));var s=document.createElement('span');s.className='ur';s.textContent=ur;msg.appendChild(s);dots.style.display='none';rt.style.display='inline-block';sp.classList.remove('off')}
-function load(){
-  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)){show('App link is not set yet. Call the office.','ایپ کا لنک ابھی نہیں لگا – دفتر کو فون کریں');rt.style.display='none';return}
-  if(!navigator.onLine){show('No internet. Connect and press Try again.','انٹرنیٹ نہیں ہے – انٹرنیٹ چلا کر دوبارہ دبائیں');return}
-  msg.innerHTML='Loading…<span class="ur">لوڈ ہو رہا ہے</span>';dots.style.display='flex';rt.style.display='none';sp.classList.remove('off');
-  clearTimeout(timer);timer=setTimeout(function(){if(!fr.classList.contains('on'))show('Slow internet… press Try again.','انٹرنیٹ آہستہ ہے – دوبارہ دبائیں')},25000);
-  fr.onload=function(){clearTimeout(timer);fr.classList.add('on');setTimeout(function(){sp.classList.add('off')},250)};
-  fr.src=url+(url.indexOf('?')<0?'?':'&')+'v='+Date.now();
-}
-rt.onclick=load;window.addEventListener('online',function(){if(!fr.classList.contains('on'))load()});load();
-/* install */
-var dp=null,bar=document.getElementById('bar'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!standalone)bar.classList.add('on')});
-document.getElementById('inst').onclick=function(){bar.classList.remove('on');if(dp){dp.prompt();dp=null}};
-document.getElementById('bx').onclick=function(){bar.classList.remove('on')};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+/* ===== storage (phone) ===== */
+var LS={get:function(k,d){try{var v=localStorage.getItem('mad_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set:function(k,v){try{localStorage.setItem('mad_'+k,JSON.stringify(v));return true}catch(e){return false}},
+ del:function(k){try{localStorage.removeItem('mad_'+k)}catch(e){}}};
+var A={tok:LS.get('tok',''),info:null,data:LS.get('data',null),form:null,view:'',q:LS.get('queue',[])};
+function $(s){return document.querySelector(s)}
+function E(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function call(fn){var a=[].slice.call(arguments,1);
+ if(window.google&&google.script&&google.script.run)return new Promise(function(res,rej){var r=google.script.run.withSuccessHandler(res).withFailureHandler(rej);r[fn].apply(r,a)});
+ if(!navigator.onLine)return Promise.reject(new Error('offline'));
+ var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},fn==='scanTicket'?90000:30000);
+ return fetch(window.APP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),redirect:'follow',signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(!j||!j.ok)throw new Error(j&&j.err||'server');return j.r},function(e){clearTimeout(tm);throw e})}
+function busy(on,t){$('#spin').classList.toggle('on',!!on);$('#spinTxt').textContent=t||'Please wait…'}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},ms||2600)}
+function dlg(title,text,btns){return new Promise(function(res){
+ $('#dlgBox').innerHTML='<h4>'+E(title)+'</h4><p>'+text+'</p><div class="btns">'+btns.map(function(b,i){return '<button class="big '+(b.c||'')+'" data-i="'+i+'">'+E(b.l)+'</button>'}).join('')+'</div>';
+ $('#dlg').classList.add('on');[].forEach.call(document.querySelectorAll('#dlgBox [data-i]'),function(b){b.onclick=function(){$('#dlg').classList.remove('on');res(btns[+b.dataset.i].k)}})})}
+function netErr(e){var m=String(e&&e.message||e);if(/LOGIN/.test(m)){A.tok='';LS.del('tok');showLogin();toast('Please login again');return true}
+ if(/CLOSED/.test(m)){showClosed();return true}return false}
+
+/* ===== container check digit (ISO 6346) ===== */
+var CDV=(function(){var m={},v=10;for(var i=0;i<10;i++)m[i]=i;'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(ch){if(v%11===0)v++;m[ch]=v++});return m})();
+function normC(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function cdOK(c){if(!/^[A-Z]{4}\d{7}$/.test(c))return false;var t=0;for(var i=0;i<10;i++)t+=CDV[c[i]]*Math.pow(2,i);return t%11%10===+c[10]}
+function contState(c){c=normC(c);if(!c)return['mid',''];
+ if(c.length<11){if(!/^[A-Z]{0,4}$/.test(c.slice(0,4))||/[A-Z]/.test(c.slice(4)))return['bad','First 4 letters, then 7 numbers'];return['mid',(11-c.length)+' more to write']}
+ if(c.length>11)return['bad','Too long – 11 only (4 letters + 7 numbers)'];
+ if(!/^[A-Z]{4}\d{7}$/.test(c))return['bad','Must be 4 letters + 7 numbers'];
+ if(!cdOK(c))return['bad','✖ Number looks wrong – read it again'];return['ok','✔ Correct']}
+
+/* ===== dates ===== */
+function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function nice(s){if(!s)return'';var d=new Date(s+'T00:00:00Z');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}
+
+/* ===== login ===== */
+function showLogin(){A.view='login';var pin='';
+ $('#app').innerHTML='<div class="top" style="padding-bottom:30px"><div class="login-hero"><div class="logo">MA</div><div class="brand" style="justify-content:center"><div><div class="bt">MIR ASLAM CARGO TRANSPORT</div><div class="bn">Driver Trips <span class="ur">ڈرائیور ٹرپس</span></div></div></div></div></div><main style="margin-top:-24px"><div class="card"><div class="lbl">Your name <span class="ur">اپنا نام چنیں</span></div><select class="sel" id="nm"><option value="">— choose your name —</option></select><div class="pinbox" id="dots"><i></i><i></i><i></i><i></i></div><div class="lbl center">PIN <span class="ur">پن کوڈ</span></div><div class="pad" id="pad"></div></div><div id="lmsg"></div><div class="foot" id="ofc"></div></main>';
+ $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(function(k){return'<button data-k="'+k+'">'+k+'</button>'}).join('');
+ var dots=function(){[].forEach.call(document.querySelectorAll('#dots i'),function(e,i){e.classList.toggle('f',i<pin.length)})};
+ var go=function(){var nm=$('#nm').value;if(!nm){toast('Choose your name first · پہلے نام چنیں');return}if(pin.length<4){toast('PIN has 4 numbers');return}
+  busy(1,'Checking PIN…');call('login',nm,pin).then(function(r){busy(0);pin='';dots();if(!r.ok){$('#lmsg').innerHTML='<div class="notice r">'+E(r.msg)+'</div>';return}
+   A.tok=r.token;LS.set('tok',r.token);LS.set('name',nm);start()}).catch(function(e){busy(0);pin='';dots();$('#lmsg').innerHTML='<div class="notice r">No internet. Try again. <span class="ur">انٹرنیٹ نہیں</span></div>'})};
+ $('#pad').onclick=function(e){var k=e.target.dataset&&e.target.dataset.k;if(k==null)return;if(k==='⌫')pin=pin.slice(0,-1);else if(k==='✔')return go();else if(pin.length<4)pin+=k;dots();if(pin.length===4)setTimeout(go,150)};
+ call('appInfo').then(function(i){A.info=i;var s=$('#nm');if(!s)return;i.names.forEach(function(n){s.add(new Option(n,n))});s.value=LS.get('name','');if(!i.open)$('#lmsg').innerHTML='<div class="notice a">The app is closed by the office right now.</div>';if(i.office)$('#ofc').innerHTML='Help · مدد: <b>'+E(i.office)+'</b>'})
+ .catch(function(){$('#lmsg').innerHTML='<div class="notice r">No internet. Connect and open the app again.</div>'})}
+function showClosed(){$('#app').innerHTML='<div class="top"><div class="t">MIR ASLAM CARGO TRANSPORT</div><div class="n">Driver Trips</div></div><main><div class="notice a">The app is closed by the office right now. Please call the office.</div><button class="big navy" onclick="start()">Try again</button></main>'}
+
+/* ===== start / home ===== */
+function todayDXB(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date(Date.now()+4*3600e3).toISOString().slice(0,10)}}
+function start(){if(!A.tok)return showLogin();if(!A.data)busy(1,'Loading…');
+ if(A.data){A.data.today=todayDXB();home()}
+ call('boot',A.tok).then(function(d){busy(0);A.data=d;LS.set('data',d);if(['home','done','login',''].indexOf(A.view)>=0||A.view==='home')home();flushQueue()}).catch(function(e){busy(0);if(netErr(e))return;
+  if(A.data){if(A.view!=='form'&&A.view!=='trip')home();return}$('#app').innerHTML='<div class="top"><div class="t">MIR ASLAM CARGO TRANSPORT</div><div class="n">Driver Trips</div></div><main><div class="notice r">No internet. Connect to the internet and press Try again.</div><button class="big navy" onclick="start()">Try again</button>'+qHtml()+'</main>'})}
+var STX={NEW:['p-NEW','Sent – waiting'],'IN OFFICE':['p-OK','✔ In office'],CHANGED:['p-CHG','Changed – waiting'],'CANCEL REQUEST':['p-CHG','Cancel asked'],CANCELLED:['p-CXL','Cancelled'],REJECTED:['p-REJ','✖ Office says wrong']};
+function qHtml(){return A.q.length?'<div class="notice a">📶 '+A.q.length+' trip'+(A.q.length>1?'s':'')+' saved on this phone – will send by itself when internet comes.'+(A.q.some(function(x){return x.err})?'<br><b>One trip needs fixing – tap it below.</b>':'')+'</div>'+A.q.map(function(x,i){return tripCard({date:x.t.date,route:x.t.route,c:x.t.c,trp:x.t.trp?'TRP-'+x.t.trp:'',status:'Q',err:x.err,photo:x.t.img||x.t.photo},'q'+i)}).join(''):''}
+var BAR={'p-NEW':'#5b8db8','p-OK':'#16a05a','p-CHG':'#e69a12','p-REJ':'#d93838','p-CXL':'#aab4bd','p-Q':'#e69a12'};
+function tripCard(t,key){var s=t.status==='Q'?['p-Q',t.err?'⚠ Fix needed':'📶 Not sent yet']:(STX[t.status]||['p-NEW',t.status]);
+ return '<button class="trip" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="l1"><span>'+E(nice(t.date))+' · '+E(t.route)+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div><div class="l2">'+E((t.c||[]).join(' + '))+(t.trp?' · '+E(t.trp):'')+(t.trp2?' · '+E(t.trp2):'')+(t.photo?' · 📷':'')+'</div>'+(t.office?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">'+E(t.err)+'</div>':'')+'</button>'}
+function header(right){var d=A.data||{};return '<div class="top"><div class="brand"><div class="logo">MA</div><div><div class="bt">MIR ASLAM</div><div class="bn">'+E(d.name||'Driver Trips')+'</div></div><div class="who">'+(right||'<span class="tk">🚛 '+E(d.truck||'')+'</span>')+'</div></div></div>'}
+function lastTrip(){return (A.data.trips||[]).filter(function(t){return ['CANCELLED','REJECTED'].indexOf(t.status)<0})[0]}
+function home(){A.view='home';var d=A.data,st=d.stats||{today:0,month:0,waiting:0},lt=lastTrip();
+ $('#app').innerHTML=header()+'<main>'+(navigator.onLine?'':'<div class="notice a">📶 No internet – you can still write trips. They go to the office when internet comes. <span class="ur">نیٹ نہیں – ٹرپ لکھیں، نیٹ آنے پر خود چلی جائے گی</span></div>')+(d.message?'<div class="ann">📢 <div>'+E(d.message)+'</div></div>':'')+
+ '<div class="tiles"><div class="tile"><span>Today</span><b>'+st.today+'</b><span class="ur">آج</span></div><div class="tile"><span>This month</span><b>'+st.month+'</b><span class="ur">اس مہینے</span></div><div class="tile"><span>Waiting</span><b style="color:'+(st.waiting?'#c47c00':'var(--green)')+'">'+st.waiting+'</b><span class="ur">دفتر میں انتظار</span></div></div>'+
+ '<div class="act" style="grid-template-columns:1fr"><button class="big" id="newT" style="flex-direction:row;gap:10px;padding:18px">➕ New trip <span class="ur">نئی ٹرپ</span></button></div>'+qHtml()+
+ '<div class="sect"><b>My trips</b><span class="ur" style="font-size:12px;color:var(--mut)">میری ٹرپس</span></div>'+(d.trips.length?d.trips.map(function(t){return tripCard(t,t.id)}).join(''):'<div class="card center" style="color:var(--mut)">No trips yet. Press <b>New trip</b>.<br><span class="ur">ابھی کوئی ٹرپ نہیں</span></div>')+
+ '<div class="foot">'+(d.office?'Help · مدد: <b>'+E(d.office)+'</b><br>':'')+'<button class="more" id="out">Log out</button></div></main>';
+ $('#newT').onclick=function(){openForm(null)};
+ $('#out').onclick=function(){dlg('Log out?','You will need your PIN again.',[{k:1,l:'Yes, log out',c:'navy'},{k:0,l:'No',c:'ghost'}]).then(function(k){if(!k)return;call('logout',A.tok).catch(function(){});A.tok='';LS.del('tok');showLogin()})};
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){var k=b.dataset.t;if(k[0]==='q'&&/^q\d+$/.test(k))return openQueued(+k.slice(1));openTrip(k)}})}
+function openTrip(id){A.view='trip';var t=A.data.trips.filter(function(x){return x.id===id})[0];if(!t)return;var s=STX[t.status]||['',t.status];
+ $('#app').innerHTML=header('<button class="back" id="bk">← Back</button>')+'<main><div class="card"><div class="sum">'+sumRows(t)+'<span>Status</span><b>'+E(s[1])+'</b>'+(t.office?'<span>Office</span><b style="color:#a11d1d">'+E(t.office)+'</b>':'')+'<span>Sent</span><b>'+E(t.sent)+'</b>'+(t.photo?'<span>Photo</span><b>📷 saved in office</b>':'')+'</div></div>'+
+ (t.canEdit?'<button class="big navy" id="ed">✏️ Correct this trip</button><div style="height:12px"></div><button class="big ghost" id="cx">🗑 Wrong trip – cancel it</button>':'<div class="notice b">This trip cannot be changed now. If something is wrong, call the office.</div>')+'</main>';
+ $('#bk').onclick=home;if(!t.canEdit)return;
+ $('#ed').onclick=function(){openForm(t)};
+ $('#cx').onclick=function(){dlg('Cancel this trip?','The office will see that you asked to cancel it. Use this only if the trip did not happen or was sent twice.',[{k:1,l:'Yes, cancel trip',c:''},{k:0,l:'No, keep it',c:'ghost'}]).then(function(k){if(!k)return;busy(1,'Sending…');
+  call('cancelTrip',A.tok,t.id,'').then(function(r){busy(0);if(!r.ok){dlg('Not done',E(r.msg),[{k:0,l:'OK',c:'navy'}]);return}toast(r.status==='CANCELLED'?'Trip cancelled':'Cancel request sent to office');start()}).catch(function(e){busy(0);if(!netErr(e))toast('No internet – try again')})})}}
+function sumRows(t){var c=t.c||[],c40=String(t.c40||'');return '<span>Date</span><b>'+E(nice(t.date))+'</b><span>Route</span><b>'+E(t.route)+'</b><span>Truck</span><b>'+E(t.truck)+'</b><span>Item</span><b>'+E(t.item)+(t.size?' · '+E(t.size):'')+'</b>'+
+ c.map(function(x,i){return'<span>Container '+(i+1)+'</span><b>'+E(x)+(c40.indexOf('C'+(i+1))>=0?' (40 FT)':'')+'</b>'}).join('')+(t.trp?'<span>TRP 1</span><b>'+E(t.trp)+'</b>':'')+(t.trp2?'<span>TRP 2</span><b>'+E(t.trp2)+'</b>':'')+(t.note?'<span>Note</span><b>'+E(t.note)+'</b>':'')}
+
+/* ===== trip form ===== */
+var F;
+function openForm(t,queued,copy){var d=A.data;
+ F={id:t&&queued==null&&!copy?t.id:'',photo:'',thumb:'',pendingImg:'',scanInfo:'',qi:queued,date:t?t.date:d.today,route:t?t.route:LS.get('lastRoute',''),item:t?t.item:'',size:t?t.size:'',truck:t?t.truck:d.truck,
+  c:t?(t.c||[]).slice():[''],c40:String(t&&t.c40||'').replace(/\D/g,'').split('').filter(String),trp:t?String(t.trp||'').replace(/\D/g,''):'',trp2:t?String(t.trp2||'').replace(/\D/g,''):'',note:t?t.note||'':'',showT2:!!(t&&t.trp2),checked:[],allR:false};
+ if(!F.c.length)F.c=[''];drawForm()}
+function opts(list,cur,ph){return '<option value="">'+E(ph)+'</option>'+list.map(function(x){return'<option'+(x===cur?' selected':'')+'>'+E(x)+'</option>'}).join('')+(cur&&list.indexOf(cur)<0?'<option selected>'+E(cur)+'</option>':'')}
+function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
+function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.item);
+ var ok1=F.date&&F.truck,ok2=F.route&&F.item&&(bog||F.size),okc=F.c.some(function(c){return contState(c)[0]==='ok'});
+ var scan=d.scan===false?'':(F.photo||F.pendingImg?'<div class="shot"><img src="'+F.thumb+'"><div class="t">'+(F.pendingImg?'📶 Photo kept on phone':'✔ Ticket photo saved')+'<small>'+E(F.scanInfo||'Check every number below.')+'</small><small class="ur">نیچے ہر نمبر ایک بار دیکھ لیں</small></div><button id="reshot">Retake</button></div>':
+  '<button class="scan" id="shoot"><span class="ic">📷</span><span><b>Take photo of ticket</b><span class="ur">ٹکٹ کی تصویر لیں – نمبر خود لکھے جائیں گے</span><small>Optional · container &amp; TRP fill by themselves</small></span></button>')+'<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">';
+ $('#app').innerHTML=header('<button class="back" id="bk">✕ Close</button>')+'<main>'+(editing?'<div class="notice b">✏️ Correcting trip · <span class="ur">ٹرپ درست کریں</span></div>':'')+
+ (scan?'<div style="margin-bottom:14px">'+scan+'</div>':'')+
+ '<div class="fx">'+
+ '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">1</span>Date &amp; truck<span class="ur">تاریخ اور گاڑی</span></div><div class="g2">'+
+  '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
+  '<div class="fld">'+cap('Truck','گاڑی')+'<select id="trk">'+opts(d.trucks,F.truck,'Truck')+'</select></div></div></div>'+
+ '<div class="sec"><div class="hd'+(ok2?' ok':'')+'"><span class="n">2</span>Route &amp; item<span class="ur">روٹ اور سامان</span></div>'+
+  '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<select id="rt" class="'+(F.route?'':'empty')+'">'+opts(d.routes,F.route,'Choose route…')+'</select></div>'+
+  '<div class="fld">'+cap('Item','آئٹم')+'<select id="it" class="'+(F.item?'':'empty')+'">'+opts(d.items,F.item,'Choose item…')+'</select></div>'+
+  (bog?'':'<div style="margin-top:10px">'+cap('Size','سائز')+'</div><div class="seg">'+d.sizes.map(function(z){return'<button class="'+(F.size===z?'on':'')+'" data-size="'+E(z)+'">'+E(z)+'</button>'}).join('')+'</div>')+'</div>'+
+ '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">3</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
+  F.c.map(function(c,i){return'<div class="ct" id="cr'+i+'"><div class="box"><span>'+(i+1)+'</span><input id="c'+i+'" value="'+E(c)+'" placeholder="Container no." autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14"><i id="ci'+i+'"></i></div>'+(bog?'<button class="t40'+(F.c40.indexOf(String(i+1))>=0?' on':'')+'" data-t40="'+(i+1)+'">40 FT</button>':'')+(i>0?'<button class="x" data-rc="'+i+'">✕</button>':'')+'</div><div class="msg" id="cs'+i+'"></div>'}).join('')+
+  (F.c.length<4?'<button class="lnk" id="addC">＋ Add container '+(F.c.length+1)+' <span class="ur">اور کنٹینر</span></button>':'')+'</div>'+
+ '<div class="sec"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">4</span>TRP number<span class="ur">ٹی آر پی نمبر</span><span class="r">Trip ID</span></div>'+
+  '<div class="tp" id="tw1"><b>TRP-</b><input id="trp" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp)+'" placeholder="numbers" maxlength="9"></div>'+
+  (F.showT2?'<div style="margin-top:10px">'+cap('TRP 2','دوسرا ٹی آر پی')+'</div><div class="ct"><div class="tp" id="tw2" style="flex:1"><b>TRP-</b><input id="trp2" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp2)+'" placeholder="numbers" maxlength="9"></div><button class="x" id="rmT2">✕</button></div>':'')+
+  (F.showT2?'':'<button class="lnk" id="addT" style="margin-top:6px">＋ Add TRP 2 <span class="ur">دوسرا ٹی آر پی</span></button>')+'</div>'+
+ '<div class="sec"><div class="hd"><span class="n">5</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
+ '</div><div id="fmsg"></div><div class="sendbar"><button class="big" id="go">'+(editing?'💾 Save correction · <span class="ur">محفوظ کریں</span>':'✔ Check &amp; send · <span class="ur">بھیجیں</span>')+'</button></div></main>';
+ $('#bk').onclick=function(){dlg('Close without sending?','What you wrote will be lost. <span class="ur">لکھا ہوا ختم ہو جائے گا</span>',[{k:1,l:'Yes, close',c:'navy'},{k:0,l:'No, stay',c:'ghost'}]).then(function(k){if(k)home()})};
+ $('#trk').onchange=function(){F.truck=this.value;drawForm()};
+ $('#dt').onchange=function(){F.date=this.value;drawForm()};
+ $('#rt').onchange=function(){F.route=this.value;if(F.route)LS.set('lastRoute',F.route);drawForm()};
+ $('#it').onchange=function(){F.item=this.value;drawForm()};
+ if($('#shoot'))$('#shoot').onclick=function(){$('#cam').click()};
+ if($('#reshot'))$('#reshot').onclick=function(){$('#cam').click()};
+ if($('#cam'))$('#cam').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)scanPhoto(f)};
+ if($('#addT'))$('#addT').onclick=function(){F.showT2=true;drawForm();$('#trp2').focus()};
+ if($('#rmT2'))$('#rmT2').onclick=function(){F.showT2=false;F.trp2='';drawForm()};
+ if($('#addC'))$('#addC').onclick=function(){F.c.push('');drawForm();$('#c'+(F.c.length-1)).focus()};
+ document.querySelector('main').onclick=function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset;
+  if(s.size){F.size=s.size;drawForm()}
+  else if(s.t40){var i=F.c40.indexOf(s.t40);if(i>=0)F.c40.splice(i,1);else F.c40.push(s.t40);drawForm()}
+  else if(s.rc){var n=+s.rc;F.c.splice(n,1);F.c40=F.c40.filter(function(x){return +x!==n+1}).map(function(x){return +x>n+1?String(+x-1):x});drawForm()}};
+ F.c.forEach(function(c,i){var el=$('#c'+i);var upd=function(){var p=el.selectionStart,v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(el.value!==v){el.value=v;try{el.setSelectionRange(Math.min(p,v.length),Math.min(p,v.length))}catch(e){}}F.c[i]=v;var s=contState(v);
+  $('#cr'+i).className='ct '+(s[0]==='mid'?'':s[0]);$('#cs'+i).className='msg '+s[0];$('#cs'+i).textContent=s[1];$('#ci'+i).textContent=s[0]==='ok'?'✅':s[0]==='bad'&&v.length>=11?'⚠️':''};
+  el.oninput=upd;upd()});
+ var tw=function(id,w,key){var el=$('#'+id);if(!el)return;var u=function(){var v=el.value.replace(/\D/g,'');if(v!==el.value)el.value=v;F[key]=v;$('#'+w).className='tp'+(v.length>=4?' ok':v?' bad':'')};el.oninput=u;u()};
+ tw('trp','tw1','trp');tw('trp2','tw2','trp2');
+ $('#note').oninput=function(){F.note=this.value};
+ $('#go').onclick=review;
+ (F.flash||[]).forEach(function(id){var el=$(id);if(el)el.classList.add('filled')});F.flash=[]}
+
+/* ===== ticket photo ===== */
+function shrink(file,mx,qq){return new Promise(function(res,rej){var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){var m=mx||1700,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);var t=document.createElement('canvas'),tk=160/Math.max(c.width,c.height);t.width=Math.round(c.width*tk);t.height=Math.round(c.height*tk);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+  res({full:c.toDataURL('image/jpeg',qq||0.85),thumb:t.toDataURL('image/jpeg',0.7)})};
+ img.onerror=function(){rej(new Error('img'))};img.src=url})}
+function keepPhoto(file){shrink(file,1250,0.72).then(function(im){busy(0);F.photo='';F.pendingImg=im.full;F.thumb=im.thumb;
+  F.scanInfo='No internet – photo kept on this phone. It goes with the trip when internet comes. Write the numbers now.';drawForm();toast('📷 Photo kept on phone',3000)}).catch(function(){busy(0);toast('Photo not readable – take it again')})}
+function scanPhoto(file){if(!navigator.onLine){busy(1,'Saving photo…');return keepPhoto(file)}busy(1,'Reading ticket… · ٹکٹ پڑھ رہا ہے');
+ shrink(file).then(function(im){return call('scanTicket',A.tok,im.full).then(function(r){busy(0);
+  if(!r.ok){dlg('Photo',E(r.msg),[{k:0,l:'OK',c:'navy'}]);return}
+  F.photo=r.photo;F.pendingImg='';F.thumb=im.thumb;var f=r.found||{},got=[];F.flash=[];
+  var cs=(f.c||[]).filter(function(c){return F.c.indexOf(c)<0});
+  if(cs.length){var cur=F.c.filter(function(c){return normC(c)});F.c=cur.concat(cs).slice(0,4);got.push(cs.length+' container'+(cs.length>1?'s':''));F.c.forEach(function(c,i){if(cs.indexOf(c)>=0)F.flash.push('#cr'+i+' .box')})}
+  if(f.trp&&!F.trp){F.trp=f.trp;got.push('TRP');F.flash.push('#tw1')}
+  if(f.date&&f.date<=A.data.today&&f.date!==F.date){F.date=f.date;got.push('date');F.flash.push('#dt')}
+  if(f.truck&&f.truck!==F.truck){F.truck=f.truck;got.push('truck');F.flash.push('#trk')}
+  if(F.c.length>=2){var bi=A.data.items.filter(function(x){return/^BOGGIE$/i.test(x)})[0];if(bi&&!/BOG/i.test(F.item)){F.item=bi;got.push('BOGGIE');F.flash.push('#it')}if(f.c40)F.c40=f.c40.split('')}
+  else if(f.size&&!/BOG/i.test(F.item)&&A.data.sizes.indexOf(f.size)>=0&&F.size!==f.size){F.size=f.size;got.push('size')}
+  F.scanInfo=got.length?'Filled: '+got.join(', ')+'. Check every number.':'Numbers not readable – please write them.';
+  drawForm();toast(got.length?'✔ '+F.scanInfo:'Photo saved – write the numbers',3500)})})
+ .catch(function(e){if(netErr(e)){busy(0);return}keepPhoto(file)})}
+function payload(){var c=F.c.map(normC).filter(String);return{cid:F.cid,date:F.date,route:F.route,item:F.item,size:/BOG/i.test(F.item)?'':F.size,truck:F.truck,c:c,c40:F.c40.filter(function(x){return +x<=c.length}).sort().join(''),trp:F.trp,trp2:F.showT2?F.trp2:'',note:F.note,checked:F.checked,photo:F.photo||'',img:F.photo?'':(F.pendingImg||''),thumb:F.pendingImg?F.thumb:''}}
+function fail(msg,where){$('#fmsg').innerHTML='<div class="notice r">⚠ '+E(msg)+'</div>';var el=where&&$(where);(el||$('#fmsg')).scrollIntoView({behavior:'smooth',block:'center'});if(el&&el.focus)setTimeout(function(){el.focus()},300)}
+function review(){var p=payload();
+ if(!p.date)return fail('Choose the date (step 1).');
+ if(!p.route)return fail('Choose the route (step 2).');
+ if(!p.item)return fail('Choose the item (step 2).');
+ if(!/BOG/i.test(p.item)&&!p.size)return fail('Choose the container size (step 2).');
+ if(!p.c.length)return fail('Write the container number (step 3).','#c0');
+ for(var i=0;i<p.c.length;i++){var s=contState(p.c[i]);if(s[0]!=='ok'&&!(s[1].indexOf('wrong')>=0&&F.checked.indexOf(p.c[i])>=0)){
+  if(s[1].indexOf('wrong')>=0)return dlg('Check container '+(i+1),'<b style="font-size:22px;letter-spacing:.05em">'+E(p.c[i])+'</b><br><br>The last number does not match – usually one letter or number is wrong. Please look at the container again.<br><span class="ur">نمبر غلط لگ رہا ہے، کنٹینر پر دوبارہ دیکھیں</span>',[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:'ghost'}]).then(function(k){if(k==='ok'){F.checked.push(p.c[i]);review()}else{var el=$('#c'+i);el.focus();el.scrollIntoView({block:'center'})}});
+  return fail('Container '+(i+1)+': '+s[1],'#c'+i)}}
+ if(p.c.some(function(c,i){return p.c.indexOf(c)!==i}))return fail('The same container is written twice.');
+ if(p.c.length>=2&&!/BOG/i.test(p.item)){var bi=A.data.items.filter(function(x){return/^BOGGIE$/i.test(x)})[0]||A.data.items.filter(function(x){return/BOG/i.test(x)})[0];
+  if(bi)return dlg(p.c.length+' containers','You wrote '+p.c.length+' containers, so this is a <b>BOGGIE</b> trip.',[{k:1,l:'Yes, make it BOGGIE',c:''},{k:0,l:'Go back',c:'ghost'}]).then(function(k){if(k){F.item=bi;drawForm();review()}})}
+ if(/BOG/i.test(p.item)&&p.c.length<2&&!F.okOne)return dlg('BOGGIE with 1 container?','BOGGIE normally has 2 containers. Add the second container, or change the item.',[{k:'add',l:'➕ Add container 2',c:'navy'},{k:'ok',l:'Only 1 is correct',c:'ghost'}]).then(function(k){if(k==='ok'){F.okOne=1;review()}else{if(F.c.length<2)F.c.push('');drawForm();$('#c1').focus()}});
+ if(p.trp&&p.trp.length<4)return fail('TRP number is too short.','#trp');
+ if(p.trp2&&p.trp2.length<4)return fail('TRP 2 is too short.','#trp2');
+ if(p.trp&&p.trp===p.trp2)return fail('TRP 1 and TRP 2 are the same.','#trp2');
+ if(!p.trp&&!F.okNoT)return dlg('No TRP number?','The office needs the TRP number. Write it if you have it.',[{k:'w',l:'✏️ Write TRP',c:'navy'},{k:'ok',l:'Send without TRP',c:'ghost'}]).then(function(k){if(k==='ok'){F.okNoT=1;review()}else $('#trp').focus()});
+ var t={date:p.date,route:p.route,truck:p.truck,item:p.item,size:p.size,c:p.c,c40:p.c40.split('').map(function(n){return'C'+n}).join('+'),trp:p.trp?'TRP-'+p.trp:'',trp2:p.trp2?'TRP-'+p.trp2:'',note:p.note};
+ dlg(F.id?'Save this correction?':'Send this trip?','<span class="ur">ایک بار چیک کر لیں</span><div class="sum" style="margin-top:6px">'+sumRows(t)+(F.photo||F.pendingImg?'<span>Photo</span><b>📷 attached</b>':'')+'</div>',[{k:1,l:F.id?'💾 Yes, save':'✔ Yes, send',c:''},{k:0,l:'✏️ Change something',c:'ghost'}]).then(function(k){if(k)send(p)})}
+function send(p){if(!F.id&&!F.cid){F.cid='T'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();p.cid=F.cid}
+ busy(1,F.id?'Saving…':'Sending to office…');
+ var up=p.img&&navigator.onLine?call('scanTicket',A.tok,p.img).then(function(r){if(r&&r.ok){p.photo=r.photo;F.photo=r.photo;F.pendingImg=''}p.img='';p.thumb='';return p}):Promise.resolve(p);
+ var pr=up.then(function(p){var q=Object.assign({},p);delete q.img;delete q.thumb;return F.id?call('correctTrip',A.tok,F.id,q):call('submitTrip',A.tok,q)});
+ pr.then(function(r){busy(0);
+  if(!r.ok){if(r.kind==='cd'){return dlg('Check container','<b style="font-size:22px">'+E(r.cont)+'</b><br><br>'+E(r.msg),[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:''}]).then(function(k){if(k==='ok'){F.checked.push(r.cont);p.checked=F.checked;send(p)}})}
+   var m={date:'#dt',trp:'#trp',trp2:'#trp2'}[r.field]||(/^c\d$/.test(r.field)?'#'+r.field:'');fail(r.msg,m);return}
+  if(F.qi!=null){A.q.splice(F.qi,1);LS.set('queue',A.q)}
+  done(F.id?'Correction saved':'Trip sent to office',r.same?'Nothing was changed.':'')})
+ .catch(function(e){busy(0);if(netErr(e))return;
+  if(F.id){fail('No internet. Corrections need internet – try again.');return}
+  if(F.qi!=null){A.q[F.qi]={cid:p.cid,t:p};}else A.q.push({cid:p.cid,t:p});var lost=false;
+  if(!LS.set('queue',A.q)){A.q.forEach(function(x){if(x.t.img){x.t.img='';x.t.thumb='';lost=true}});LS.set('queue',A.q)}
+  done('Saved on your phone','No internet now. It will be sent by itself when internet comes. Keep the app open or open it again later.'+(lost?' (Phone memory is full – the photo could not be kept, only the numbers.)':p.img?' The ticket photo goes with it.':''),true)})}
+function done(title,sub,warn){A.view='done';
+ $('#app').innerHTML=header()+'<main class="center"><div class="card" style="padding:26px 18px"><div class="okbig">'+(warn?'📶':'✅')+'</div><h2 style="margin:6px 0 2px">'+E(title)+'</h2><div class="ur" style="font-size:16px;color:var(--navy)">'+(warn?'فون میں محفوظ – انٹرنیٹ آنے پر چلی جائے گی':'ٹرپ دفتر پہنچ گئی، شکریہ')+'</div><p style="color:var(--mut)">'+E(sub||'Thank you!')+'</p></div><button class="big" id="nx">➕ Next trip · <span class="ur">اگلی ٹرپ</span></button><div style="height:12px"></div><button class="big ghost" id="hm">My trips · <span class="ur">میری ٹرپس</span></button></main>';
+ $('#nx').onclick=function(){openForm(null)};$('#hm').onclick=start}
+
+/* ===== offline queue ===== */
+function openQueued(i){var x=A.q[i];if(!x)return;var t=x.t;
+ openForm({date:t.date,route:t.route,item:t.item,size:t.size,truck:t.truck,c:t.c,c40:t.c40,trp:t.trp,trp2:t.trp2,note:t.note},i);F.cid=x.cid;F.checked=t.checked||[];if(t.img){F.pendingImg=t.img;F.thumb=t.thumb||t.img;F.scanInfo='Photo kept on phone.';drawForm()}else if(t.photo)F.photo=t.photo;
+ if(x.err)$('#fmsg').innerHTML='<div class="notice r">⚠ '+E(x.err)+'</div>'}
+var flushing=false;
+function flushQueue(){if(flushing||!A.q.length||!A.tok)return;flushing=true;var i=0,sent=0;
+ var next=function(){if(i>=A.q.length){flushing=false;LS.set('queue',A.q);if(sent){toast(sent+' saved trip(s) sent ✔');if(A.view==='home')start()}else if(A.view==='home')home();return}
+  var x=A.q[i],up=x.t.img?call('scanTicket',A.tok,x.t.img).then(function(r){if(r&&r.ok)x.t.photo=r.photo;x.t.img='';x.t.thumb='';LS.set('queue',A.q)}):Promise.resolve();
+  up.then(function(){var q=Object.assign({},x.t);delete q.img;delete q.thumb;return call('submitTrip',A.tok,q)}).then(function(r){if(r.ok){A.q.splice(i,1);sent++}else{x.err=r.msg;i++}next()}).catch(function(e){flushing=false;if(netErr(e))return;LS.set('queue',A.q)})};next()}
+window.addEventListener('online',function(){flushQueue();if(A.view==='home')home()});window.addEventListener('offline',function(){if(A.view==='home')home()});setInterval(flushQueue,60000);
+start();
+</script>
+<div id="ibar" style="position:fixed;left:10px;right:10px;bottom:12px;z-index:80;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0005;padding:12px 14px;display:none;align-items:center;gap:12px"><img src="icon-192.png" style="width:42px;height:42px;border-radius:11px"><div style="flex:1;font-size:14px;font-weight:600">Install the app on this phone<span class="ur" style="display:block;font-size:13px">ایپ فون میں انسٹال کریں</span></div><button id="ibtn" style="border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:#16a05a;color:#fff">Install</button><button id="ix" style="border:0;background:none;font-size:20px;color:#8a98a4">✕</button></div>
+<script>
+(function(){var dp=null,bar=document.getElementById('ibar'),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!st)bar.style.display='flex'});
+document.getElementById('ibtn').onclick=function(){bar.style.display='none';if(dp){dp.prompt();dp=null}};
+document.getElementById('ix').onclick=function(){bar.style.display='none'};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});})();
 </script>
 </body>
 </html>
