@@ -170,6 +170,14 @@ h3.done .num{background:var(--green)}
 .login-hero{text-align:center;padding:26px 0 10px;color:#fff}
 .login-hero .logo{width:64px;height:64px;font-size:24px;margin:0 auto 10px;border-radius:18px}
 .okbig{font-size:64px}
+.rpick{width:100%;min-height:58px;border:1.5px solid var(--line);border-radius:13px;background:#f8fafc;padding:8px 38px 8px 14px;text-align:left;position:relative;display:block}
+.rpick:after{content:"";position:absolute;right:16px;top:50%;margin-top:-6px;width:8px;height:8px;border-right:2px solid #6b7b88;border-bottom:2px solid #6b7b88;transform:rotate(45deg)}
+.rpick b{display:block;font-size:16px;font-weight:700;color:var(--ink)}.rpick .ur{display:block;font-size:13px;color:#4d6273;line-height:1.8;text-align:left}
+.rpick.empty b{color:#8a98a4;font-weight:500}
+.rlist{max-height:60vh;overflow:auto;display:grid;gap:6px;margin-top:6px}
+.ritem{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;text-align:left}
+.ritem b{display:block;font-size:15px;font-weight:700}.ritem .ur{display:block;font-size:12.5px;color:#5b6b78;line-height:1.8;text-align:left}
+.ritem.on{border-color:var(--navy);background:#eaf2f8}
 </style>
 </head>
 <body>
@@ -265,6 +273,10 @@ function openForm(t,queued,copy){var d=A.data;
   c:t?(t.c||[]).slice():[''],c40:String(t&&t.c40||'').replace(/\D/g,'').split('').filter(String),trp:t?String(t.trp||'').replace(/\D/g,''):'',trp2:t?String(t.trp2||'').replace(/\D/g,''):'',note:t?t.note||'':'',showT2:!!(t&&t.trp2),checked:[],allR:false};
  if(!F.c.length)F.c=[''];drawForm()}
 function opts(list,cur,ph,lab){lab=lab||{};return '<option value="">'+E(ph)+'</option>'+list.map(function(x){return'<option value="'+E(x)+'"'+(x===cur?' selected':'')+'>'+E(x)+(lab[x]&&x!==cur?'  —  '+E(lab[x]):'')+'</option>'}).join('')+(cur&&list.indexOf(cur)<0?'<option selected>'+E(cur)+'</option>':'')}
+function pickRoute(){var d=A.data;
+ $('#dlgBox').innerHTML='<h4>Choose route <span class="ur" style="font-size:15px">روٹ چنیں</span></h4><div class="rlist">'+d.routes.map(function(r,i){return '<button type="button" class="ritem'+(r===F.route?' on':'')+'" data-ri="'+i+'"><b>'+E(r)+'</b>'+(urR(r)?'<span class="ur">'+E(urR(r))+'</span>':'')+'</button>'}).join('')+'</div><div class="btns" style="margin-top:12px"><button class="big ghost" data-ri="x">Close</button></div>';
+ $('#dlg').classList.add('on');var sel=document.querySelector('#dlgBox .ritem.on');if(sel)sel.scrollIntoView({block:'center'});
+ $('#dlgBox').onclick=function(e){var b=e.target.closest('[data-ri]');if(!b)return;$('#dlg').classList.remove('on');$('#dlgBox').onclick=null;if(b.dataset.ri==='x')return;F.route=d.routes[+b.dataset.ri];LS.set('lastRoute',F.route);drawForm()}}
 function urR(r){return A.data&&A.data.routesUr&&A.data.routesUr[r]||''}
 function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
 function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.item);
@@ -278,7 +290,7 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
   '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
   '<div class="fld">'+cap('Truck','گاڑی')+'<select id="trk">'+opts(d.trucks,F.truck,'Truck')+'</select></div></div></div>'+
  '<div class="sec"><div class="hd'+(ok2?' ok':'')+'"><span class="n">2</span>Route &amp; item<span class="ur">روٹ اور سامان</span></div>'+
-  '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<select id="rt" class="'+(F.route?'':'empty')+'">'+opts(d.routes,F.route,'Choose route… · روٹ چنیں',d.routesUr)+'</select>'+(F.route&&urR(F.route)?'<div class="ur" style="font-size:15px;color:var(--navy);margin:4px 4px 0;text-align:right">'+E(urR(F.route))+'</div>':'')+'</div>'+
+  '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<button type="button" id="rt" class="rpick'+(F.route?'':' empty')+'">'+(F.route?'<b>'+E(F.route)+'</b>'+(urR(F.route)?'<span class="ur">'+E(urR(F.route))+'</span>':''):'<b>Choose route…</b><span class="ur">روٹ چنیں</span>')+'</button></div>'+
   '<div class="fld">'+cap('Item','آئٹم')+'<select id="it" class="'+(F.item?'':'empty')+'">'+opts(d.items,F.item,'Choose item…')+'</select></div>'+
   (bog?'':'<div style="margin-top:10px">'+cap('Size','سائز')+'</div><div class="seg">'+d.sizes.map(function(z){return'<button class="'+(F.size===z?'on':'')+'" data-size="'+E(z)+'">'+E(z)+'</button>'}).join('')+'</div>')+'</div>'+
  '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">3</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
@@ -293,7 +305,7 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
  $('#bk').onclick=function(){dlg('Close without sending?','What you wrote will be lost. <span class="ur">لکھا ہوا ختم ہو جائے گا</span>',[{k:1,l:'Yes, close',c:'navy'},{k:0,l:'No, stay',c:'ghost'}]).then(function(k){if(k)home()})};
  $('#trk').onchange=function(){F.truck=this.value;drawForm()};
  $('#dt').onchange=function(){F.date=this.value;drawForm()};
- $('#rt').onchange=function(){F.route=this.value;if(F.route)LS.set('lastRoute',F.route);drawForm()};
+ $('#rt').onclick=pickRoute;
  $('#it').onchange=function(){F.item=this.value;drawForm()};
  if($('#shoot'))$('#shoot').onclick=function(){$('#cam').click()};
  if($('#reshot'))$('#reshot').onclick=function(){$('#cam').click()};
