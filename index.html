@@ -236,7 +236,7 @@ var STX={NEW:['p-NEW','Sent – waiting'],'IN OFFICE':['p-OK','✔ In office'],C
 function qHtml(){return A.q.length?'<div class="notice a">📶 '+A.q.length+' trip'+(A.q.length>1?'s':'')+' saved on this phone – will send by itself when internet comes.'+(A.q.some(function(x){return x.err})?'<br><b>One trip needs fixing – tap it below.</b>':'')+'</div>'+A.q.map(function(x,i){return tripCard({date:x.t.date,route:x.t.route,c:x.t.c,trp:x.t.trp?'TRP-'+x.t.trp:'',status:'Q',err:x.err,photo:x.t.img||x.t.photo},'q'+i)}).join(''):''}
 var BAR={'p-NEW':'#5b8db8','p-OK':'#16a05a','p-CHG':'#e69a12','p-REJ':'#d93838','p-CXL':'#aab4bd','p-Q':'#e69a12'};
 function tripCard(t,key){var s=t.status==='Q'?['p-Q',t.err?'⚠ Fix needed':'📶 Not sent yet']:(STX[t.status]||['p-NEW',t.status]);
- return '<button class="trip" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="l1"><span>'+E(nice(t.date))+' · '+E(t.route)+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div><div class="l2">'+E((t.c||[]).join(' + '))+(t.trp?' · '+E(t.trp):'')+(t.trp2?' · '+E(t.trp2):'')+(t.photo?' · 📷':'')+'</div>'+(t.office?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">'+E(t.err)+'</div>':'')+'</button>'}
+ return '<button class="trip" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="l1"><span>'+E(nice(t.date))+' · '+E(t.route)+(urR(t.route)?' <span class="ur" style="font-weight:500;font-size:12.5px;color:var(--mut)">'+E(urR(t.route))+'</span>':'')+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div><div class="l2">'+E((t.c||[]).join(' + '))+(t.trp?' · '+E(t.trp):'')+(t.trp2?' · '+E(t.trp2):'')+(t.photo?' · 📷':'')+'</div>'+(t.office?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">'+E(t.err)+'</div>':'')+'</button>'}
 function header(right){var d=A.data||{};return '<div class="top"><div class="brand"><div class="logo">MA</div><div><div class="bt">MIR ASLAM</div><div class="bn">'+E(d.name||'Driver Trips')+'</div></div><div class="who">'+(right||'<span class="tk">🚛 '+E(d.truck||'')+'</span>')+'</div></div></div>'}
 function lastTrip(){return (A.data.trips||[]).filter(function(t){return ['CANCELLED','REJECTED'].indexOf(t.status)<0})[0]}
 function home(){A.view='home';var d=A.data,st=d.stats||{today:0,month:0,waiting:0},lt=lastTrip();
@@ -255,7 +255,7 @@ function openTrip(id){A.view='trip';var t=A.data.trips.filter(function(x){return
  $('#ed').onclick=function(){openForm(t)};
  $('#cx').onclick=function(){dlg('Cancel this trip?','The office will see that you asked to cancel it. Use this only if the trip did not happen or was sent twice.',[{k:1,l:'Yes, cancel trip',c:''},{k:0,l:'No, keep it',c:'ghost'}]).then(function(k){if(!k)return;busy(1,'Sending…');
   call('cancelTrip',A.tok,t.id,'').then(function(r){busy(0);if(!r.ok){dlg('Not done',E(r.msg),[{k:0,l:'OK',c:'navy'}]);return}toast(r.status==='CANCELLED'?'Trip cancelled':'Cancel request sent to office');start()}).catch(function(e){busy(0);if(!netErr(e))toast('No internet – try again')})})}}
-function sumRows(t){var c=t.c||[],c40=String(t.c40||'');return '<span>Date</span><b>'+E(nice(t.date))+'</b><span>Route</span><b>'+E(t.route)+'</b><span>Truck</span><b>'+E(t.truck)+'</b><span>Item</span><b>'+E(t.item)+(t.size?' · '+E(t.size):'')+'</b>'+
+function sumRows(t){var c=t.c||[],c40=String(t.c40||'');return '<span>Date</span><b>'+E(nice(t.date))+'</b><span>Route</span><b>'+E(t.route)+(urR(t.route)?'<br><span class="ur" style="font-weight:500">'+E(urR(t.route))+'</span>':'')+'</b><span>Truck</span><b>'+E(t.truck)+'</b><span>Item</span><b>'+E(t.item)+(t.size?' · '+E(t.size):'')+'</b>'+
  c.map(function(x,i){return'<span>Container '+(i+1)+'</span><b>'+E(x)+(c40.indexOf('C'+(i+1))>=0?' (40 FT)':'')+'</b>'}).join('')+(t.trp?'<span>TRP 1</span><b>'+E(t.trp)+'</b>':'')+(t.trp2?'<span>TRP 2</span><b>'+E(t.trp2)+'</b>':'')+(t.note?'<span>Note</span><b>'+E(t.note)+'</b>':'')}
 
 /* ===== trip form ===== */
@@ -264,7 +264,8 @@ function openForm(t,queued,copy){var d=A.data;
  F={id:t&&queued==null&&!copy?t.id:'',photo:'',thumb:'',pendingImg:'',scanInfo:'',qi:queued,date:t?t.date:d.today,route:t?t.route:LS.get('lastRoute',''),item:t?t.item:'',size:t?t.size:'',truck:t?t.truck:d.truck,
   c:t?(t.c||[]).slice():[''],c40:String(t&&t.c40||'').replace(/\D/g,'').split('').filter(String),trp:t?String(t.trp||'').replace(/\D/g,''):'',trp2:t?String(t.trp2||'').replace(/\D/g,''):'',note:t?t.note||'':'',showT2:!!(t&&t.trp2),checked:[],allR:false};
  if(!F.c.length)F.c=[''];drawForm()}
-function opts(list,cur,ph){return '<option value="">'+E(ph)+'</option>'+list.map(function(x){return'<option'+(x===cur?' selected':'')+'>'+E(x)+'</option>'}).join('')+(cur&&list.indexOf(cur)<0?'<option selected>'+E(cur)+'</option>':'')}
+function opts(list,cur,ph,lab){lab=lab||{};return '<option value="">'+E(ph)+'</option>'+list.map(function(x){return'<option value="'+E(x)+'"'+(x===cur?' selected':'')+'>'+E(x)+(lab[x]&&x!==cur?'  —  '+E(lab[x]):'')+'</option>'}).join('')+(cur&&list.indexOf(cur)<0?'<option selected>'+E(cur)+'</option>':'')}
+function urR(r){return A.data&&A.data.routesUr&&A.data.routesUr[r]||''}
 function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
 function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.item);
  var ok1=F.date&&F.truck,ok2=F.route&&F.item&&(bog||F.size),okc=F.c.some(function(c){return contState(c)[0]==='ok'});
@@ -277,7 +278,7 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
   '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
   '<div class="fld">'+cap('Truck','گاڑی')+'<select id="trk">'+opts(d.trucks,F.truck,'Truck')+'</select></div></div></div>'+
  '<div class="sec"><div class="hd'+(ok2?' ok':'')+'"><span class="n">2</span>Route &amp; item<span class="ur">روٹ اور سامان</span></div>'+
-  '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<select id="rt" class="'+(F.route?'':'empty')+'">'+opts(d.routes,F.route,'Choose route…')+'</select></div>'+
+  '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<select id="rt" class="'+(F.route?'':'empty')+'">'+opts(d.routes,F.route,'Choose route… · روٹ چنیں',d.routesUr)+'</select>'+(F.route&&urR(F.route)?'<div class="ur" style="font-size:15px;color:var(--navy);margin:4px 4px 0;text-align:right">'+E(urR(F.route))+'</div>':'')+'</div>'+
   '<div class="fld">'+cap('Item','آئٹم')+'<select id="it" class="'+(F.item?'':'empty')+'">'+opts(d.items,F.item,'Choose item…')+'</select></div>'+
   (bog?'':'<div style="margin-top:10px">'+cap('Size','سائز')+'</div><div class="seg">'+d.sizes.map(function(z){return'<button class="'+(F.size===z?'on':'')+'" data-size="'+E(z)+'">'+E(z)+'</button>'}).join('')+'</div>')+'</div>'+
  '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">3</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
