@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mir Aslam Trips</title>
+<meta name="theme-color" content="#0f3d5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MA Trips">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#0f3d5e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef3f7;opacity:0;transition:opacity .3s}
+#app.on{opacity:1}
+.splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;background:linear-gradient(160deg,#0f3d5e,#1a5a85);text-align:center;padding:24px;transition:opacity .3s;z-index:5}
+.splash.off{opacity:0;pointer-events:none}
+.splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px #0006}
+.splash h1{margin:6px 0 0;font-size:22px}.splash p{margin:0;opacity:.85;font-size:15px}
+.ur{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;direction:rtl;display:block;font-size:16px;line-height:2}
+.dots{display:flex;gap:6px;margin-top:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#f6c445;animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-7px);opacity:.5}}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:800;background:#16a05a;color:#fff;box-shadow:0 4px 0 #0e8a4b;margin-top:8px}
+.bar{position:fixed;left:10px;right:10px;bottom:12px;z-index:6;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0005;padding:12px 14px;display:none;align-items:center;gap:12px}
+.bar.on{display:flex}.bar img{width:42px;height:42px;border-radius:11px}.bar div{flex:1;font-size:14px;color:#16222c;font-weight:600}
+.bar .btn{margin:0;padding:10px 14px;font-size:15px;box-shadow:none}.bar .x{border:0;background:none;font-size:20px;color:#8a98a4}
+</style>
+<script src="link.js"></script>
+</head>
+<body>
+<div class="splash" id="sp">
+  <img src="icon-192.png" alt="">
+  <h1>Mir Aslam Trips</h1>
+  <p id="msg">Loading…<span class="ur">لوڈ ہو رہا ہے</span></p>
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  <button class="btn" id="retry" style="display:none">↻ Try again · دوبارہ</button>
+</div>
+<iframe id="app" title="Mir Aslam Trips" allow="camera; clipboard-write"></iframe>
+<div class="bar" id="bar"><img src="icon-192.png" alt=""><div>Install the app on this phone<span class="ur" style="font-size:13px">ایپ فون میں انسٹال کریں</span></div><button class="btn" id="inst">Install</button><button class="x" id="bx">✕</button></div>
+<script>
+var url=(window.APP_URL||'').trim(),sp=document.getElementById('sp'),fr=document.getElementById('app'),msg=document.getElementById('msg'),rt=document.getElementById('retry'),dots=document.getElementById('dots'),timer;
+function show(t,ur){msg.innerHTML='';msg.appendChild(document.createTextNode(t));var s=document.createElement('span');s.className='ur';s.textContent=ur;msg.appendChild(s);dots.style.display='none';rt.style.display='inline-block';sp.classList.remove('off')}
+function load(){
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)){show('App link is not set yet. Call the office.','ایپ کا لنک ابھی نہیں لگا – دفتر کو فون کریں');rt.style.display='none';return}
+  if(!navigator.onLine){show('No internet. Connect and press Try again.','انٹرنیٹ نہیں ہے – انٹرنیٹ چلا کر دوبارہ دبائیں');return}
+  msg.innerHTML='Loading…<span class="ur">لوڈ ہو رہا ہے</span>';dots.style.display='flex';rt.style.display='none';sp.classList.remove('off');
+  clearTimeout(timer);timer=setTimeout(function(){if(!fr.classList.contains('on'))show('Slow internet… press Try again.','انٹرنیٹ آہستہ ہے – دوبارہ دبائیں')},25000);
+  fr.onload=function(){clearTimeout(timer);fr.classList.add('on');setTimeout(function(){sp.classList.add('off')},250)};
+  fr.src=url+(url.indexOf('?')<0?'?':'&')+'v='+Date.now();
+}
+rt.onclick=load;window.addEventListener('online',function(){if(!fr.classList.contains('on'))load()});load();
+/* install */
+var dp=null,bar=document.getElementById('bar'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!standalone)bar.classList.add('on')});
+document.getElementById('inst').onclick=function(){bar.classList.remove('on');if(dp){dp.prompt();dp=null}};
+document.getElementById('bx').onclick=function(){bar.classList.remove('on')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
