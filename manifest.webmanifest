@@ -1,7 +1,7 @@
 {
   "name": "Mir Aslam Trips",
   "short_name": "MA Trips",
-  "description": "Mir Aslam Cargo Transport – driver trip entry",
+  "description": "Mir Aslam Cargo Transport \u2013 driver trip entry",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,8 +9,24 @@
   "background_color": "#0f3d5e",
   "theme_color": "#0f3d5e",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+    {
+      "src": "icon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
 }

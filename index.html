@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MA Trips">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <script src="link.js"></script>
 
 <style>
@@ -253,7 +253,7 @@ function showLogin(){A.view='login';
   busy(1,'Checking…');call('login',u,pw).then(function(r){busy(0);if(!r.ok){$('#lmsg').innerHTML='<div class="notice r">'+E(r.msg)+'</div>';$('#lp').value='';$('#lp').focus();return}
    A.tok=r.token;LS.set('tok',r.token);LS.set('user',u);A.data=null;LS.del('data');start()}).catch(function(){busy(0);$('#lmsg').innerHTML='<div class="notice r">No internet. Try again. <span class="ur">انٹرنیٹ نہیں</span></div>'})};
  setTimeout(function(){($('#lu').value?$('#lp'):$('#lu')).focus()},100);
- call('appInfo').then(function(i){A.info=i;if(!i.open)$('#lmsg').innerHTML='<div class="notice a">The app is closed by the office right now.</div>';if(i.office)$('#ofc').innerHTML='Username and password are given by the office. <span class="ur">یوزر نیم اور پاس ورڈ دفتر سے لیں</span><br>Help · مدد: <b>'+E(i.office)+'</b>'}).catch(function(){})}
+ call('appInfo').then(function(i){A.info=i;if(!(i.ver>=13))$('#lmsg').innerHTML='<div class="notice r"><b>Office: the server is an old version.</b> In Apps Script paste the new Code.gs, then Deploy → Manage deployments → ✏️ → New version → Deploy.</div>';else if(!i.open)$('#lmsg').innerHTML='<div class="notice a">The app is closed by the office right now.</div>';if(i.office)$('#ofc').innerHTML='Username and password are given by the office. <span class="ur">یوزر نیم اور پاس ورڈ دفتر سے لیں</span><br>Help · مدد: <b>'+E(i.office)+'</b>'}).catch(function(){})}
 function showClosed(){$('#app').innerHTML='<div class="top"><div class="t">MIR ASLAM CARGO TRANSPORT</div><div class="n">Driver Trips</div></div><main><div class="notice a">The app is closed by the office right now. Please call the office.</div><button class="big navy" onclick="start()">Try again</button></main>'}
 
 /* ===== start / home ===== */
@@ -438,7 +438,7 @@ function flushQueue(){if(flushing||!A.q.length||!A.tok)return;flushing=true;var 
 window.addEventListener('online',function(){flushQueue();if(A.view==='home')home()});window.addEventListener('offline',function(){if(A.view==='home')home()});setInterval(flushQueue,60000);
 start();
 </script>
-<div id="ibar" style="position:fixed;left:10px;right:10px;bottom:12px;z-index:80;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0005;padding:12px 14px;display:none;align-items:center;gap:12px"><img src="icon-192.png" style="width:42px;height:42px;border-radius:11px"><div style="flex:1;font-size:14px;font-weight:600">Install the app on this phone<span class="ur" style="display:block;font-size:13px">ایپ فون میں انسٹال کریں</span></div><button id="ibtn" style="border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:#16a05a;color:#fff">Install</button><button id="ix" style="border:0;background:none;font-size:20px;color:#8a98a4">✕</button></div>
+<div id="ibar" style="position:fixed;left:10px;right:10px;bottom:12px;z-index:80;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0005;padding:12px 14px;display:none;align-items:center;gap:12px"><img src="icon-192-v2.png" style="width:42px;height:42px;border-radius:11px"><div style="flex:1;font-size:14px;font-weight:600">Install the app on this phone<span class="ur" style="display:block;font-size:13px">ایپ فون میں انسٹال کریں</span></div><button id="ibtn" style="border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:#16a05a;color:#fff">Install</button><button id="ix" style="border:0;background:none;font-size:20px;color:#8a98a4">✕</button></div>
 <script>
 (function(){var dp=null,bar=document.getElementById('ibar'),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!st)bar.style.display='flex'});
