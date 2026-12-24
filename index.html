@@ -178,6 +178,24 @@ h3.done .num{background:var(--green)}
 .ritem{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;text-align:left}
 .ritem b{display:block;font-size:15px;font-weight:700}.ritem .ur{display:block;font-size:12.5px;color:#5b6b78;line-height:1.8;text-align:left}
 .ritem.on{border-color:var(--navy);background:#eaf2f8}
+.rpick .ur,.ritem .ur{display:inline-block!important;font-weight:700!important;color:#0f3d5e!important;background:#fff4c7;border-radius:8px;padding:0 8px;margin-top:3px;font-size:14.5px!important}
+.ritem.on .ur{background:#ffe58a}
+.trip .l1 .ur{font-weight:700!important;color:#0f3d5e!important;background:#fff4c7;border-radius:6px;padding:0 6px}
+.sum .ur{font-weight:700!important;color:#0f3d5e;background:#fff4c7;border-radius:6px;padding:0 6px}
+.pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:stretch}
+.pic{position:relative;width:64px;height:84px}.pic img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1.5px solid #cfe9db}
+.pic span{position:absolute;left:4px;bottom:4px;background:#fff;border-radius:6px;font-size:11px;padding:0 4px}
+.pic button{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#d93838;color:#fff;font-size:12px}
+.addpic{flex:1;min-width:150px;border:2px dashed #9fb4c6;background:#f5f9fc;border-radius:12px;padding:10px;font-weight:700;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.addpic .ur{font-size:12.5px;font-weight:600;color:#4d6273}
+.inp.lg{font-size:19px;letter-spacing:.02em;text-transform:none;height:56px}
+.pw{position:relative}.pw .inp{padding-right:54px}.pw button{position:absolute;right:6px;top:6px;height:44px;width:44px;border:0;background:#eef2f6;border-radius:10px;font-size:18px}
+.logo{background:#fff!important;padding:4px 3px;overflow:hidden}.logo svg{display:block}
+.lcard{background:#fff;border-radius:22px;padding:14px 16px 10px;margin:0 auto;max-width:330px;box-shadow:0 10px 30px #0005}.lcard svg{width:100%;height:auto;display:block}
+.login-hero .bn{font-size:20px;font-weight:800}
+.rpick.one:after{display:none}
+.outbtn{margin-top:10px;border:1.5px solid #c9d6e0;background:#fff;color:var(--navy);border-radius:12px;padding:10px 22px;font-size:16px;font-weight:700}
+.outbtn .ur{font-size:14px}
 </style>
 </head>
 <body>
@@ -190,6 +208,7 @@ h3.done .num{background:var(--green)}
 var LS={get:function(k,d){try{var v=localStorage.getItem('mad_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
  set:function(k,v){try{localStorage.setItem('mad_'+k,JSON.stringify(v));return true}catch(e){return false}},
  del:function(k){try{localStorage.removeItem('mad_'+k)}catch(e){}}};
+var LOGO_WIDE='<svg xmlns="http://www.w3.org/2000/svg" class="lw" width="520" height="240" viewBox="0 0 520 240"><defs><linearGradient id="gBlueW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0e8"/><stop offset="1" stop-color="#1667b0"/></linearGradient> <linearGradient id="gGreenW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccf55"/><stop offset="1" stop-color="#3f9a32"/></linearGradient> <linearGradient id="gTxtW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f93dc"/><stop offset="1" stop-color="#155ea6"/></linearGradient> <linearGradient id="gBgW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f3fb"/></linearGradient></defs> <g transform="translate(260,64) skewX(-8)"><text x="0" y="0" text-anchor="middle" style="font-family:Inter,\'Arial Black\',Arial,sans-serif;font-weight:900;font-size:66px;letter-spacing:-1px" fill="url(#gTxtW)">MIR ASLAM</text></g> <g transform="translate(70,74) scale(0.95)"><g id="truck"> <!-- speed lines --> <g stroke-linecap="round"> <line x1="18" y1="62" x2="128" y2="62" stroke="#62b246" stroke-width="7"/> <line x1="40" y1="78" x2="140" y2="78" stroke="#8fd16b" stroke-width="6"/> <line x1="8" y1="94" x2="120" y2="94" stroke="#62b246" stroke-width="5"/> </g> <!-- trailer / container --> <path d="M96 40 H300 L292 104 H88 Z" fill="url(#gBlueW)"/> <path d="M100 52 H294" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/> <path d="M96 72 H290" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/> <g stroke="#0f3d5e" stroke-opacity=".25" stroke-width="2"><line x1="150" y1="42" x2="143" y2="102"/><line x1="200" y1="42" x2="193" y2="102"/><line x1="250" y1="42" x2="243" y2="102"/></g> <!-- chassis --> <rect x="84" y="104" width="300" height="9" rx="3" fill="#0f3d5e"/> <!-- cab --> <path d="M308 50 H352 Q362 50 368 60 L384 86 Q388 92 388 100 V108 H308 Z" fill="url(#gGreenW)"/> <path d="M330 58 H350 Q356 58 360 64 L370 82 H330 Z" fill="#e9f7ff"/> <rect x="312" y="88" width="20" height="5" rx="2" fill="#ffffff" fill-opacity=".7"/> <!-- wheels --> <g fill="#0f3d5e" stroke="#ffffff" stroke-width="4"> <circle cx="118" cy="118" r="15"/><circle cx="154" cy="118" r="15"/><circle cx="250" cy="118" r="15"/><circle cx="286" cy="118" r="15"/><circle cx="360" cy="118" r="15"/> </g> <g fill="#ffffff"><circle cx="118" cy="118" r="5"/><circle cx="154" cy="118" r="5"/><circle cx="250" cy="118" r="5"/><circle cx="286" cy="118" r="5"/><circle cx="360" cy="118" r="5"/></g> </g> </g> <text x="260" y="230" text-anchor="middle" style="font-family:Inter,Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:3px" fill="#3f9a32">CARGO TRANSPORT BY HEAVY TRUCKS</text></svg>',LOGO_MARK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" width="100%" height="100%"><defs><linearGradient id="gBlueM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0e8"/><stop offset="1" stop-color="#1667b0"/></linearGradient> <linearGradient id="gGreenM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccf55"/><stop offset="1" stop-color="#3f9a32"/></linearGradient> <linearGradient id="gTxtM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f93dc"/><stop offset="1" stop-color="#155ea6"/></linearGradient> <linearGradient id="gBgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f3fb"/></linearGradient></defs><g id="truck"> <!-- speed lines --> <g stroke-linecap="round"> <line x1="18" y1="62" x2="128" y2="62" stroke="#62b246" stroke-width="7"/> <line x1="40" y1="78" x2="140" y2="78" stroke="#8fd16b" stroke-width="6"/> <line x1="8" y1="94" x2="120" y2="94" stroke="#62b246" stroke-width="5"/> </g> <!-- trailer / container --> <path d="M96 40 H300 L292 104 H88 Z" fill="url(#gBlueM)"/> <path d="M100 52 H294" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/> <path d="M96 72 H290" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/> <g stroke="#0f3d5e" stroke-opacity=".25" stroke-width="2"><line x1="150" y1="42" x2="143" y2="102"/><line x1="200" y1="42" x2="193" y2="102"/><line x1="250" y1="42" x2="243" y2="102"/></g> <!-- chassis --> <rect x="84" y="104" width="300" height="9" rx="3" fill="#0f3d5e"/> <!-- cab --> <path d="M308 50 H352 Q362 50 368 60 L384 86 Q388 92 388 100 V108 H308 Z" fill="url(#gGreenM)"/> <path d="M330 58 H350 Q356 58 360 64 L370 82 H330 Z" fill="#e9f7ff"/> <rect x="312" y="88" width="20" height="5" rx="2" fill="#ffffff" fill-opacity=".7"/> <!-- wheels --> <g fill="#0f3d5e" stroke="#ffffff" stroke-width="4"> <circle cx="118" cy="118" r="15"/><circle cx="154" cy="118" r="15"/><circle cx="250" cy="118" r="15"/><circle cx="286" cy="118" r="15"/><circle cx="360" cy="118" r="15"/> </g> <g fill="#ffffff"><circle cx="118" cy="118" r="5"/><circle cx="154" cy="118" r="5"/><circle cx="250" cy="118" r="5"/><circle cx="286" cy="118" r="5"/><circle cx="360" cy="118" r="5"/></g> </g> </svg>';
 var A={tok:LS.get('tok',''),info:null,data:LS.get('data',null),form:null,view:'',q:LS.get('queue',[])};
 function $(s){return document.querySelector(s)}
 function E(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -222,16 +241,19 @@ function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()
 function nice(s){if(!s)return'';var d=new Date(s+'T00:00:00Z');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}
 
 /* ===== login ===== */
-function showLogin(){A.view='login';var pin='';
- $('#app').innerHTML='<div class="top" style="padding-bottom:30px"><div class="login-hero"><div class="logo">MA</div><div class="brand" style="justify-content:center"><div><div class="bt">MIR ASLAM CARGO TRANSPORT</div><div class="bn">Driver Trips <span class="ur">ڈرائیور ٹرپس</span></div></div></div></div></div><main style="margin-top:-24px"><div class="card"><div class="lbl">Your name <span class="ur">اپنا نام چنیں</span></div><select class="sel" id="nm"><option value="">— choose your name —</option></select><div class="pinbox" id="dots"><i></i><i></i><i></i><i></i></div><div class="lbl center">PIN <span class="ur">پن کوڈ</span></div><div class="pad" id="pad"></div></div><div id="lmsg"></div><div class="foot" id="ofc"></div></main>';
- $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(function(k){return'<button data-k="'+k+'">'+k+'</button>'}).join('');
- var dots=function(){[].forEach.call(document.querySelectorAll('#dots i'),function(e,i){e.classList.toggle('f',i<pin.length)})};
- var go=function(){var nm=$('#nm').value;if(!nm){toast('Choose your name first · پہلے نام چنیں');return}if(pin.length<4){toast('PIN has 4 numbers');return}
-  busy(1,'Checking PIN…');call('login',nm,pin).then(function(r){busy(0);pin='';dots();if(!r.ok){$('#lmsg').innerHTML='<div class="notice r">'+E(r.msg)+'</div>';return}
-   A.tok=r.token;LS.set('tok',r.token);LS.set('name',nm);start()}).catch(function(e){busy(0);pin='';dots();$('#lmsg').innerHTML='<div class="notice r">No internet. Try again. <span class="ur">انٹرنیٹ نہیں</span></div>'})};
- $('#pad').onclick=function(e){var k=e.target.dataset&&e.target.dataset.k;if(k==null)return;if(k==='⌫')pin=pin.slice(0,-1);else if(k==='✔')return go();else if(pin.length<4)pin+=k;dots();if(pin.length===4)setTimeout(go,150)};
- call('appInfo').then(function(i){A.info=i;var s=$('#nm');if(!s)return;i.names.forEach(function(n){s.add(new Option(n,n))});s.value=LS.get('name','');if(!i.open)$('#lmsg').innerHTML='<div class="notice a">The app is closed by the office right now.</div>';if(i.office)$('#ofc').innerHTML='Help · مدد: <b>'+E(i.office)+'</b>'})
- .catch(function(){$('#lmsg').innerHTML='<div class="notice r">No internet. Connect and open the app again.</div>'})}
+function showLogin(){A.view='login';
+ $('#app').innerHTML='<div class="top" style="padding-bottom:30px"><div class="login-hero"><div class="lcard">'+LOGO_WIDE+'</div><div class="bn" style="margin-top:12px">Driver Trips <span class="ur">ڈرائیور ٹرپس</span></div></div></div><main style="margin-top:-24px"><form class="card" id="lf" autocomplete="on">'+
+ '<div class="lbl">Username <span class="ur">یوزر نیم</span></div><input class="inp lg" id="lu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. hafeez863">'+
+ '<div class="lbl" style="margin-top:14px">Password <span class="ur">پاس ورڈ</span></div><div class="pw"><input class="inp lg" id="lp" name="password" type="password" autocomplete="current-password" placeholder="••••"><button type="button" id="eye">👁</button></div>'+
+ '<button class="big" type="submit" style="margin-top:18px">Login · <span class="ur">داخل ہوں</span></button></form><div id="lmsg"></div><div class="foot" id="ofc">Username and password are given by the office. <span class="ur">یوزر نیم اور پاس ورڈ دفتر سے لیں</span></div></main>';
+ $('#lu').value=LS.get('user','');
+ $('#eye').onclick=function(){var p=$('#lp');p.type=p.type==='password'?'text':'password'};
+ $('#lf').onsubmit=function(e){e.preventDefault();var u=$('#lu').value.trim().toLowerCase(),pw=$('#lp').value.trim();
+  if(!u){toast('Write your username · یوزر نیم لکھیں');$('#lu').focus();return}if(!pw){toast('Write your password · پاس ورڈ لکھیں');$('#lp').focus();return}
+  busy(1,'Checking…');call('login',u,pw).then(function(r){busy(0);if(!r.ok){$('#lmsg').innerHTML='<div class="notice r">'+E(r.msg)+'</div>';$('#lp').value='';$('#lp').focus();return}
+   A.tok=r.token;LS.set('tok',r.token);LS.set('user',u);A.data=null;LS.del('data');start()}).catch(function(){busy(0);$('#lmsg').innerHTML='<div class="notice r">No internet. Try again. <span class="ur">انٹرنیٹ نہیں</span></div>'})};
+ setTimeout(function(){($('#lu').value?$('#lp'):$('#lu')).focus()},100);
+ call('appInfo').then(function(i){A.info=i;if(!i.open)$('#lmsg').innerHTML='<div class="notice a">The app is closed by the office right now.</div>';if(i.office)$('#ofc').innerHTML='Username and password are given by the office. <span class="ur">یوزر نیم اور پاس ورڈ دفتر سے لیں</span><br>Help · مدد: <b>'+E(i.office)+'</b>'}).catch(function(){})}
 function showClosed(){$('#app').innerHTML='<div class="top"><div class="t">MIR ASLAM CARGO TRANSPORT</div><div class="n">Driver Trips</div></div><main><div class="notice a">The app is closed by the office right now. Please call the office.</div><button class="big navy" onclick="start()">Try again</button></main>'}
 
 /* ===== start / home ===== */
@@ -241,20 +263,20 @@ function start(){if(!A.tok)return showLogin();if(!A.data)busy(1,'Loading…');
  call('boot',A.tok).then(function(d){busy(0);A.data=d;LS.set('data',d);if(['home','done','login',''].indexOf(A.view)>=0||A.view==='home')home();flushQueue()}).catch(function(e){busy(0);if(netErr(e))return;
   if(A.data){if(A.view!=='form'&&A.view!=='trip')home();return}$('#app').innerHTML='<div class="top"><div class="t">MIR ASLAM CARGO TRANSPORT</div><div class="n">Driver Trips</div></div><main><div class="notice r">No internet. Connect to the internet and press Try again.</div><button class="big navy" onclick="start()">Try again</button>'+qHtml()+'</main>'})}
 var STX={NEW:['p-NEW','Sent – waiting'],'IN OFFICE':['p-OK','✔ In office'],CHANGED:['p-CHG','Changed – waiting'],'CANCEL REQUEST':['p-CHG','Cancel asked'],CANCELLED:['p-CXL','Cancelled'],REJECTED:['p-REJ','✖ Office says wrong']};
-function qHtml(){return A.q.length?'<div class="notice a">📶 '+A.q.length+' trip'+(A.q.length>1?'s':'')+' saved on this phone – will send by itself when internet comes.'+(A.q.some(function(x){return x.err})?'<br><b>One trip needs fixing – tap it below.</b>':'')+'</div>'+A.q.map(function(x,i){return tripCard({date:x.t.date,route:x.t.route,c:x.t.c,trp:x.t.trp?'TRP-'+x.t.trp:'',status:'Q',err:x.err,photo:x.t.img||x.t.photo},'q'+i)}).join(''):''}
+function qHtml(){return A.q.length?'<div class="notice a">📶 '+A.q.length+' trip'+(A.q.length>1?'s':'')+' saved on this phone – will send by itself when internet comes.'+(A.q.some(function(x){return x.err})?'<br><b>One trip needs fixing – tap it below.</b>':'')+'</div>'+A.q.map(function(x,i){return tripCard({date:x.t.date,route:x.t.route,c:x.t.c,trp:x.t.trp?'TRP-'+x.t.trp:'',status:'Q',err:x.err,photo:(x.t.imgs||[]).length||(x.t.photos||[]).length},'q'+i)}).join(''):''}
 var BAR={'p-NEW':'#5b8db8','p-OK':'#16a05a','p-CHG':'#e69a12','p-REJ':'#d93838','p-CXL':'#aab4bd','p-Q':'#e69a12'};
 function tripCard(t,key){var s=t.status==='Q'?['p-Q',t.err?'⚠ Fix needed':'📶 Not sent yet']:(STX[t.status]||['p-NEW',t.status]);
- return '<button class="trip" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="l1"><span>'+E(nice(t.date))+' · '+E(t.route)+(urR(t.route)?' <span class="ur" style="font-weight:500;font-size:12.5px;color:var(--mut)">'+E(urR(t.route))+'</span>':'')+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div><div class="l2">'+E((t.c||[]).join(' + '))+(t.trp?' · '+E(t.trp):'')+(t.trp2?' · '+E(t.trp2):'')+(t.photo?' · 📷':'')+'</div>'+(t.office?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">'+E(t.err)+'</div>':'')+'</button>'}
-function header(right){var d=A.data||{};return '<div class="top"><div class="brand"><div class="logo">MA</div><div><div class="bt">MIR ASLAM</div><div class="bn">'+E(d.name||'Driver Trips')+'</div></div><div class="who">'+(right||'<span class="tk">🚛 '+E(d.truck||'')+'</span>')+'</div></div></div>'}
+ return '<button class="trip" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="l1"><span>'+E(nice(t.date))+' · '+E(t.route)+(urR(t.route)?' <span class="ur" style="font-size:12.5px">'+E(urR(t.route))+'</span>':'')+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div><div class="l2">'+E((t.c||[]).join(' + '))+(t.trp?' · '+E(t.trp):'')+(t.trp2?' · '+E(t.trp2):'')+(t.photo?' · 📷':'')+'</div>'+(t.office?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">'+E(t.err)+'</div>':'')+'</button>'}
+function header(right){var d=A.data||{};return '<div class="top"><div class="brand"><div class="logo">'+LOGO_MARK+'</div><div><div class="bt">MIR ASLAM</div><div class="bn">'+E(d.name||'Driver Trips')+'</div></div><div class="who">'+(right||'<span class="tk">🚛 '+E(d.truck||'')+'</span>')+'</div></div></div>'}
 function lastTrip(){return (A.data.trips||[]).filter(function(t){return ['CANCELLED','REJECTED'].indexOf(t.status)<0})[0]}
 function home(){A.view='home';var d=A.data,st=d.stats||{today:0,month:0,waiting:0},lt=lastTrip();
  $('#app').innerHTML=header()+'<main>'+(navigator.onLine?'':'<div class="notice a">📶 No internet – you can still write trips. They go to the office when internet comes. <span class="ur">نیٹ نہیں – ٹرپ لکھیں، نیٹ آنے پر خود چلی جائے گی</span></div>')+(d.message?'<div class="ann">📢 <div>'+E(d.message)+'</div></div>':'')+
  '<div class="tiles"><div class="tile"><span>Today</span><b>'+st.today+'</b><span class="ur">آج</span></div><div class="tile"><span>This month</span><b>'+st.month+'</b><span class="ur">اس مہینے</span></div><div class="tile"><span>Waiting</span><b style="color:'+(st.waiting?'#c47c00':'var(--green)')+'">'+st.waiting+'</b><span class="ur">دفتر میں انتظار</span></div></div>'+
  '<div class="act" style="grid-template-columns:1fr"><button class="big" id="newT" style="flex-direction:row;gap:10px;padding:18px">➕ New trip <span class="ur">نئی ٹرپ</span></button></div>'+qHtml()+
  '<div class="sect"><b>My trips</b><span class="ur" style="font-size:12px;color:var(--mut)">میری ٹرپس</span></div>'+(d.trips.length?d.trips.map(function(t){return tripCard(t,t.id)}).join(''):'<div class="card center" style="color:var(--mut)">No trips yet. Press <b>New trip</b>.<br><span class="ur">ابھی کوئی ٹرپ نہیں</span></div>')+
- '<div class="foot">'+(d.office?'Help · مدد: <b>'+E(d.office)+'</b><br>':'')+'<button class="more" id="out">Log out</button></div></main>';
+ '<div class="foot">'+(d.office?'Help · مدد: <b>'+E(d.office)+'</b><br>':'')+'<button class="outbtn" id="out">⎋ Log out · <span class="ur">لاگ آؤٹ</span></button></div></main>';
  $('#newT').onclick=function(){openForm(null)};
- $('#out').onclick=function(){dlg('Log out?','You will need your PIN again.',[{k:1,l:'Yes, log out',c:'navy'},{k:0,l:'No',c:'ghost'}]).then(function(k){if(!k)return;call('logout',A.tok).catch(function(){});A.tok='';LS.del('tok');showLogin()})};
+ $('#out').onclick=function(){if(A.q.length){dlg('Trips not sent yet','You have '+A.q.length+' trip(s) saved on this phone that are not sent yet. Connect to the internet first so they go to the office, then log out. <span class="ur">پہلے نیٹ چلائیں تاکہ ٹرپس دفتر پہنچ جائیں</span>',[{k:0,l:'OK',c:'navy'}]);return}dlg('Log out?','You will need your username and password again.',[{k:1,l:'Yes, log out',c:'navy'},{k:0,l:'No',c:'ghost'}]).then(function(k){if(!k)return;call('logout',A.tok).catch(function(){});A.tok='';A.data=null;LS.del('tok');LS.del('data');showLogin()})};
  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){var k=b.dataset.t;if(k[0]==='q'&&/^q\d+$/.test(k))return openQueued(+k.slice(1));openTrip(k)}})}
 function openTrip(id){A.view='trip';var t=A.data.trips.filter(function(x){return x.id===id})[0];if(!t)return;var s=STX[t.status]||['',t.status];
  $('#app').innerHTML=header('<button class="back" id="bk">← Back</button>')+'<main><div class="card"><div class="sum">'+sumRows(t)+'<span>Status</span><b>'+E(s[1])+'</b>'+(t.office?'<span>Office</span><b style="color:#a11d1d">'+E(t.office)+'</b>':'')+'<span>Sent</span><b>'+E(t.sent)+'</b>'+(t.photo?'<span>Photo</span><b>📷 saved in office</b>':'')+'</div></div>'+
@@ -263,13 +285,13 @@ function openTrip(id){A.view='trip';var t=A.data.trips.filter(function(x){return
  $('#ed').onclick=function(){openForm(t)};
  $('#cx').onclick=function(){dlg('Cancel this trip?','The office will see that you asked to cancel it. Use this only if the trip did not happen or was sent twice.',[{k:1,l:'Yes, cancel trip',c:''},{k:0,l:'No, keep it',c:'ghost'}]).then(function(k){if(!k)return;busy(1,'Sending…');
   call('cancelTrip',A.tok,t.id,'').then(function(r){busy(0);if(!r.ok){dlg('Not done',E(r.msg),[{k:0,l:'OK',c:'navy'}]);return}toast(r.status==='CANCELLED'?'Trip cancelled':'Cancel request sent to office');start()}).catch(function(e){busy(0);if(!netErr(e))toast('No internet – try again')})})}}
-function sumRows(t){var c=t.c||[],c40=String(t.c40||'');return '<span>Date</span><b>'+E(nice(t.date))+'</b><span>Route</span><b>'+E(t.route)+(urR(t.route)?'<br><span class="ur" style="font-weight:500">'+E(urR(t.route))+'</span>':'')+'</b><span>Truck</span><b>'+E(t.truck)+'</b><span>Item</span><b>'+E(t.item)+(t.size?' · '+E(t.size):'')+'</b>'+
+function sumRows(t){var c=t.c||[],c40=String(t.c40||'');return '<span>Date</span><b>'+E(nice(t.date))+'</b><span>Route</span><b>'+E(t.route)+(urR(t.route)?'<br><span class="ur">'+E(urR(t.route))+'</span>':'')+'</b><span>Truck</span><b>'+E(t.truck)+'</b><span>Item</span><b>'+E(t.item)+(t.size?' · '+E(t.size):'')+'</b>'+
  c.map(function(x,i){return'<span>Container '+(i+1)+'</span><b>'+E(x)+(c40.indexOf('C'+(i+1))>=0?' (40 FT)':'')+'</b>'}).join('')+(t.trp?'<span>TRP 1</span><b>'+E(t.trp)+'</b>':'')+(t.trp2?'<span>TRP 2</span><b>'+E(t.trp2)+'</b>':'')+(t.note?'<span>Note</span><b>'+E(t.note)+'</b>':'')}
 
 /* ===== trip form ===== */
 var F;
 function openForm(t,queued,copy){var d=A.data;
- F={id:t&&queued==null&&!copy?t.id:'',photo:'',thumb:'',pendingImg:'',scanInfo:'',qi:queued,date:t?t.date:d.today,route:t?t.route:LS.get('lastRoute',''),item:t?t.item:'',size:t?t.size:'',truck:t?t.truck:d.truck,
+ F={id:t&&queued==null&&!copy?t.id:'',pics:[],scanInfo:'',qi:queued,date:t?t.date:d.today,route:t?t.route:LS.get('lastRoute',''),item:t?t.item:'',size:t?t.size:'',truck:t?t.truck:d.truck,
   c:t?(t.c||[]).slice():[''],c40:String(t&&t.c40||'').replace(/\D/g,'').split('').filter(String),trp:t?String(t.trp||'').replace(/\D/g,''):'',trp2:t?String(t.trp2||'').replace(/\D/g,''):'',note:t?t.note||'':'',showT2:!!(t&&t.trp2),checked:[],allR:false};
  if(!F.c.length)F.c=[''];drawForm()}
 function opts(list,cur,ph,lab){lab=lab||{};return '<option value="">'+E(ph)+'</option>'+list.map(function(x){return'<option value="'+E(x)+'"'+(x===cur?' selected':'')+'>'+E(x)+(lab[x]&&x!==cur?'  —  '+E(lab[x]):'')+'</option>'}).join('')+(cur&&list.indexOf(cur)<0?'<option selected>'+E(cur)+'</option>':'')}
@@ -283,14 +305,18 @@ function urR(r){return A.data&&A.data.routesUr&&A.data.routesUr[r]||''}
 function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
 function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.item);
  var ok1=F.date&&F.truck,ok2=F.route&&F.item&&(bog||F.size),okc=F.c.some(function(c){return contState(c)[0]==='ok'});
- var scan=d.scan===false?'':(F.photo||F.pendingImg?'<div class="shot"><img src="'+F.thumb+'"><div class="t">'+(F.pendingImg?'📶 Photo kept on phone':'✔ Ticket photo saved')+'<small>'+E(F.scanInfo||'Check every number below.')+'</small><small class="ur">نیچے ہر نمبر ایک بار دیکھ لیں</small></div><button id="reshot">Retake</button></div>':
-  '<button class="scan" id="shoot"><span class="ic">📷</span><span><b>Take photo of ticket</b><span class="ur">ٹکٹ کی تصویر لیں – نمبر خود لکھے جائیں گے</span><small>Optional · container &amp; TRP fill by themselves</small></span></button>')+'<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">';
+ var MAXP=5,eir=F.pics.filter(function(x){return x.eir})[0],extra=F.pics.filter(function(x){return !x.eir});
+ var scan=d.scan===false?'':(eir?'<div class="shot"><img src="'+eir.thumb+'"><div class="t">'+(eir.id?'✔ EIR photo saved':'📶 EIR photo kept on phone')+'<small>'+E(F.scanInfo||'Check every number below.')+'</small><small class="ur">نیچے ہر نمبر ایک بار دیکھ لیں</small></div><button id="reshot">Retake</button></div>':
+  '<button class="scan" id="shoot"><span class="ic">📷</span><span><b>Take photo of EIR</b><span class="ur">EIR کی تصویر لیں – کنٹینر، تاریخ اور گاڑی خود لکھے جائیں گے</span><small>Optional · container no, date &amp; truck no fill by themselves</small></span></button>')+
+  '<div class="pics">'+extra.map(function(x){var k=F.pics.indexOf(x);return '<div class="pic"><img src="'+x.thumb+'"><span>'+(x.id?'✔':'📶')+'</span><button data-rp="'+k+'">✕</button></div>'}).join('')+
+  (F.pics.length<MAXP?'<button class="addpic" id="addPic">📷 ＋ Container photo'+(extra.length?' ('+extra.length+')':'')+'<span class="ur">کنٹینر کی تصویر</span></button>':'')+'</div>'+
+  '<input type="file" id="cam2" accept="image/*" capture="environment" style="display:none">'+'<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">';
  $('#app').innerHTML=header('<button class="back" id="bk">✕ Close</button>')+'<main>'+(editing?'<div class="notice b">✏️ Correcting trip · <span class="ur">ٹرپ درست کریں</span></div>':'')+
  (scan?'<div style="margin-bottom:14px">'+scan+'</div>':'')+
  '<div class="fx">'+
  '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">1</span>Date &amp; truck<span class="ur">تاریخ اور گاڑی</span></div><div class="g2">'+
   '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
-  '<div class="fld">'+cap('Truck','گاڑی')+'<button type="button" id="trk" class="rpick" style="min-height:50px;padding-top:12px"><b>'+E(F.truck||'Truck')+'</b></button></div></div></div>'+
+  '<div class="fld">'+cap('Truck','گاڑی')+'<button type="button" id="trk" class="rpick'+(d.trucks.length<2?' one':'')+'" style="min-height:50px;padding-top:12px"><b>'+E(F.truck||'Truck')+'</b></button></div></div></div>'+
  '<div class="sec"><div class="hd'+(ok2?' ok':'')+'"><span class="n">2</span>Route &amp; item<span class="ur">روٹ اور سامان</span></div>'+
   '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<button type="button" id="rt" class="rpick'+(F.route?'':' empty')+'">'+(F.route?'<b>'+E(F.route)+'</b>'+(urR(F.route)?'<span class="ur">'+E(urR(F.route))+'</span>':''):'<b>Choose route…</b><span class="ur">روٹ چنیں</span>')+'</button></div>'+
   '<div class="fld">'+cap('Item','آئٹم')+'<button type="button" id="it" class="rpick'+(F.item?'':' empty')+'">'+(F.item?'<b>'+E(F.item)+'</b>'+(urI(F.item)?'<span class="ur">'+E(urI(F.item))+'</span>':''):'<b>Choose item…</b><span class="ur">آئٹم چنیں</span>')+'</button></div>'+
@@ -305,19 +331,22 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
  '<div class="sec"><div class="hd"><span class="n">5</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
  '</div><div id="fmsg"></div><div class="sendbar"><button class="big" id="go">'+(editing?'💾 Save correction · <span class="ur">محفوظ کریں</span>':'✔ Check &amp; send · <span class="ur">بھیجیں</span>')+'</button></div></main>';
  $('#bk').onclick=function(){dlg('Close without sending?','What you wrote will be lost. <span class="ur">لکھا ہوا ختم ہو جائے گا</span>',[{k:1,l:'Yes, close',c:'navy'},{k:0,l:'No, stay',c:'ghost'}]).then(function(k){if(k)home()})};
- $('#trk').onclick=function(){pickList('Choose truck','گاڑی چنیں',A.data.trucks,function(){return ''},F.truck,function(v){F.truck=v;drawForm()})};
+ $('#trk').onclick=function(){if(A.data.trucks.length<2){toast('This is your truck. For another truck call the office. · دوسری گاڑی کے لیے دفتر کو فون کریں',3500);return}pickList('Choose truck','گاڑی چنیں',A.data.trucks,function(){return ''},F.truck,function(v){F.truck=v;drawForm()})};
  $('#dt').onchange=function(){F.date=this.value;drawForm()};
  $('#rt').onclick=function(){pickList('Choose route','روٹ چنیں',A.data.routes,urR,F.route,function(v){F.route=v;LS.set('lastRoute',v);drawForm()})};
  $('#it').onclick=function(){pickList('Choose item','آئٹم چنیں',A.data.items,urI,F.item,function(v){F.item=v;drawForm()})};
  if($('#shoot'))$('#shoot').onclick=function(){$('#cam').click()};
  if($('#reshot'))$('#reshot').onclick=function(){$('#cam').click()};
  if($('#cam'))$('#cam').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)scanPhoto(f)};
+ if($('#addPic'))$('#addPic').onclick=function(){$('#cam2').click()};
+ if($('#cam2'))$('#cam2').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)addPhoto(f)};
  if($('#addT'))$('#addT').onclick=function(){F.showT2=true;drawForm();$('#trp2').focus()};
  if($('#rmT2'))$('#rmT2').onclick=function(){F.showT2=false;F.trp2='';drawForm()};
  if($('#addC'))$('#addC').onclick=function(){F.c.push('');drawForm();$('#c'+(F.c.length-1)).focus()};
  document.querySelector('main').onclick=function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset;
   if(s.size){F.size=s.size;drawForm()}
   else if(s.t40){var i=F.c40.indexOf(s.t40);if(i>=0)F.c40.splice(i,1);else F.c40.push(s.t40);drawForm()}
+  else if(s.rp){F.pics.splice(+s.rp,1);drawForm()}
   else if(s.rc){var n=+s.rc;F.c.splice(n,1);F.c40=F.c40.filter(function(x){return +x!==n+1}).map(function(x){return +x>n+1?String(+x-1):x});drawForm()}};
  F.c.forEach(function(c,i){var el=$('#c'+i);var upd=function(){var p=el.selectionStart,v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(el.value!==v){el.value=v;try{el.setSelectionRange(Math.min(p,v.length),Math.min(p,v.length))}catch(e){}}F.c[i]=v;var s=contState(v);
   $('#cr'+i).className='ct '+(s[0]==='mid'?'':s[0]);$('#cs'+i).className='msg '+s[0];$('#cs'+i).textContent=s[1];$('#ci'+i).textContent=s[0]==='ok'?'✅':s[0]==='bad'&&v.length>=11?'⚠️':''};
@@ -334,23 +363,28 @@ function shrink(file,mx,qq){return new Promise(function(res,rej){var img=new Ima
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);var t=document.createElement('canvas'),tk=160/Math.max(c.width,c.height);t.width=Math.round(c.width*tk);t.height=Math.round(c.height*tk);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
   res({full:c.toDataURL('image/jpeg',qq||0.85),thumb:t.toDataURL('image/jpeg',0.7)})};
  img.onerror=function(){rej(new Error('img'))};img.src=url})}
-function keepPhoto(file){shrink(file,1250,0.72).then(function(im){busy(0);F.photo='';F.pendingImg=im.full;F.thumb=im.thumb;
+function setEir(o){F.pics=F.pics.filter(function(x){return !x.eir});o.eir=1;F.pics.unshift(o)}
+function keepPhoto(file){shrink(file,1250,0.72).then(function(im){busy(0);setEir({img:im.full,thumb:im.thumb});
   F.scanInfo='No internet – photo kept on this phone. It goes with the trip when internet comes. Write the numbers now.';drawForm();toast('📷 Photo kept on phone',3000)}).catch(function(){busy(0);toast('Photo not readable – take it again')})}
-function scanPhoto(file){if(!navigator.onLine){busy(1,'Saving photo…');return keepPhoto(file)}busy(1,'Reading ticket… · ٹکٹ پڑھ رہا ہے');
+function addPhoto(file){busy(1,'Saving photo…');shrink(file,1250,0.72).then(function(im){busy(0);var o={img:im.full,thumb:im.thumb};F.pics.push(o);drawForm();
+  if(navigator.onLine)call('uploadPhoto',A.tok,im.full).then(function(r){if(r&&r.ok){o.id=r.photo;o.img='';if(A.view==='form')drawForm()}}).catch(function(){})})
+ .catch(function(){busy(0);toast('Photo not readable – take it again')})}
+function scanPhoto(file){if(!navigator.onLine){busy(1,'Saving photo…');return keepPhoto(file)}busy(1,'Reading EIR… · EIR پڑھ رہا ہے');
  shrink(file).then(function(im){return call('scanTicket',A.tok,im.full).then(function(r){busy(0);
   if(!r.ok){dlg('Photo',E(r.msg),[{k:0,l:'OK',c:'navy'}]);return}
-  F.photo=r.photo;F.pendingImg='';F.thumb=im.thumb;var f=r.found||{},got=[];F.flash=[];
+  setEir({id:r.photo,thumb:im.thumb});var f=r.found||{},got=[];F.flash=[];
   var cs=(f.c||[]).filter(function(c){return F.c.indexOf(c)<0});
   if(cs.length){var cur=F.c.filter(function(c){return normC(c)});F.c=cur.concat(cs).slice(0,4);got.push(cs.length+' container'+(cs.length>1?'s':''));F.c.forEach(function(c,i){if(cs.indexOf(c)>=0)F.flash.push('#cr'+i+' .box')})}
-  if(f.trp&&!F.trp){F.trp=f.trp;got.push('TRP');F.flash.push('#tw1')}
   if(f.date&&f.date<=A.data.today&&f.date!==F.date){F.date=f.date;got.push('date');F.flash.push('#dt')}
-  if(f.truck&&f.truck!==F.truck){F.truck=f.truck;got.push('truck');F.flash.push('#trk')}
+  if(f.truck&&A.data.trucks.indexOf(f.truck)<0)got.push('EIR truck '+f.truck+' is NOT your truck – check');
+  else if(f.truck&&f.truck!==F.truck){F.truck=f.truck;got.push('truck');F.flash.push('#trk')}
+  else if(!f.truck&&f.plate)got.push('truck '+f.plate+' NOT in list – check');
   if(F.c.length>=2){var bi=A.data.items.filter(function(x){return/^BOGGIE$/i.test(x)})[0];if(bi&&!/BOG/i.test(F.item)){F.item=bi;got.push('BOGGIE');F.flash.push('#it')}if(f.c40)F.c40=f.c40.split('')}
   else if(f.size&&!/BOG/i.test(F.item)&&A.data.sizes.indexOf(f.size)>=0&&F.size!==f.size){F.size=f.size;got.push('size')}
-  F.scanInfo=got.length?'Filled: '+got.join(', ')+'. Check every number.':'Numbers not readable – please write them.';
+  F.scanInfo=got.length?'Filled: '+got.join(', ')+'. Check every number. Write the TRP yourself.':'Numbers not readable – please write them.';
   drawForm();toast(got.length?'✔ '+F.scanInfo:'Photo saved – write the numbers',3500)})})
  .catch(function(e){if(netErr(e)){busy(0);return}keepPhoto(file)})}
-function payload(){var c=F.c.map(normC).filter(String);return{cid:F.cid,date:F.date,route:F.route,item:F.item,size:/BOG/i.test(F.item)?'':F.size,truck:F.truck,c:c,c40:F.c40.filter(function(x){return +x<=c.length}).sort().join(''),trp:F.trp,trp2:F.showT2?F.trp2:'',note:F.note,checked:F.checked,photo:F.photo||'',img:F.photo?'':(F.pendingImg||''),thumb:F.pendingImg?F.thumb:''}}
+function payload(){var c=F.c.map(normC).filter(String);return{cid:F.cid,date:F.date,route:F.route,item:F.item,size:/BOG/i.test(F.item)?'':F.size,truck:F.truck,c:c,c40:F.c40.filter(function(x){return +x<=c.length}).sort().join(''),trp:F.trp,trp2:F.showT2?F.trp2:'',note:F.note,checked:F.checked,second:F.second||[],photos:F.pics.filter(function(x){return x.id}).map(function(x){return x.id}),imgs:F.pics.filter(function(x){return !x.id&&x.img}).map(function(x){return {img:x.img,thumb:x.thumb,eir:x.eir?1:0}})}}
 function fail(msg,where){$('#fmsg').innerHTML='<div class="notice r">⚠ '+E(msg)+'</div>';var el=where&&$(where);(el||$('#fmsg')).scrollIntoView({behavior:'smooth',block:'center'});if(el&&el.focus)setTimeout(function(){el.focus()},300)}
 function review(){var p=payload();
  if(!p.date)return fail('Choose the date (step 1).');
@@ -370,34 +404,37 @@ function review(){var p=payload();
  if(p.trp&&p.trp===p.trp2)return fail('TRP 1 and TRP 2 are the same.','#trp2');
  if(!p.trp&&!F.okNoT)return dlg('No TRP number?','The office needs the TRP number. Write it if you have it.',[{k:'w',l:'✏️ Write TRP',c:'navy'},{k:'ok',l:'Send without TRP',c:'ghost'}]).then(function(k){if(k==='ok'){F.okNoT=1;review()}else $('#trp').focus()});
  var t={date:p.date,route:p.route,truck:p.truck,item:p.item,size:p.size,c:p.c,c40:p.c40.split('').map(function(n){return'C'+n}).join('+'),trp:p.trp?'TRP-'+p.trp:'',trp2:p.trp2?'TRP-'+p.trp2:'',note:p.note};
- dlg(F.id?'Save this correction?':'Send this trip?','<span class="ur">ایک بار چیک کر لیں</span><div class="sum" style="margin-top:6px">'+sumRows(t)+(F.photo||F.pendingImg?'<span>Photo</span><b>📷 attached</b>':'')+'</div>',[{k:1,l:F.id?'💾 Yes, save':'✔ Yes, send',c:''},{k:0,l:'✏️ Change something',c:'ghost'}]).then(function(k){if(k)send(p)})}
+ dlg(F.id?'Save this correction?':'Send this trip?','<span class="ur">ایک بار چیک کر لیں</span><div class="sum" style="margin-top:6px">'+sumRows(t)+(F.pics.length?'<span>Photos</span><b>📷 '+F.pics.length+' attached</b>':'')+'</div>',[{k:1,l:F.id?'💾 Yes, save':'✔ Yes, send',c:''},{k:0,l:'✏️ Change something',c:'ghost'}]).then(function(k){if(k)send(p)})}
+function upPics(t){var L=(t.imgs||[]).slice(),ids=(t.photos||[]).slice();
+ return L.reduce(function(pr,x){return pr.then(function(){return call('uploadPhoto',A.tok,x.img).then(function(r){if(r&&r.ok){ids.push(r.photo);t.imgs=t.imgs.filter(function(y){return y!==x})}})})},Promise.resolve()).then(function(){t.photos=ids;return t})}
 function send(p){if(!F.id&&!F.cid){F.cid='T'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();p.cid=F.cid}
  busy(1,F.id?'Saving…':'Sending to office…');
- var up=p.img&&navigator.onLine?call('scanTicket',A.tok,p.img).then(function(r){if(r&&r.ok){p.photo=r.photo;F.photo=r.photo;F.pendingImg=''}p.img='';p.thumb='';return p}):Promise.resolve(p);
- var pr=up.then(function(p){var q=Object.assign({},p);delete q.img;delete q.thumb;return F.id?call('correctTrip',A.tok,F.id,q):call('submitTrip',A.tok,q)});
+ var up=navigator.onLine?upPics(p):Promise.resolve(p);
+ var pr=up.then(function(p){var q=Object.assign({},p);delete q.imgs;return F.id?call('correctTrip',A.tok,F.id,q):call('submitTrip',A.tok,q)});
  pr.then(function(r){busy(0);
-  if(!r.ok){if(r.kind==='cd'){return dlg('Check container','<b style="font-size:22px">'+E(r.cont)+'</b><br><br>'+E(r.msg),[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:''}]).then(function(k){if(k==='ok'){F.checked.push(r.cont);p.checked=F.checked;send(p)}})}
+  if(!r.ok){if(r.kind==='dupc'){return dlg('Same container again?','<b style="font-size:20px">'+E(r.cont)+'</b><br><br>'+E(r.msg)+'<br><br>Is it the <b>same container taken to another place</b> (2nd move, office knows)? <span class="ur">کیا یہی کنٹینر دوبارہ دوسری جگہ لے جا رہے ہیں؟</span>',[{k:'fix',l:'✏️ No – I will check the number',c:'navy'},{k:'ok',l:'Yes – same container, 2nd move',c:''}]).then(function(k){if(k==='ok'){F.second=(F.second||[]).concat([r.cont]);p.second=F.second;send(p)}else{var el=$('#'+r.field);if(el)el.focus()}})}
+   if(r.kind==='cd'){return dlg('Check container','<b style="font-size:22px">'+E(r.cont)+'</b><br><br>'+E(r.msg),[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:''}]).then(function(k){if(k==='ok'){F.checked.push(r.cont);p.checked=F.checked;send(p)}})}
    var m={date:'#dt',trp:'#trp',trp2:'#trp2'}[r.field]||(/^c\d$/.test(r.field)?'#'+r.field:'');fail(r.msg,m);return}
   if(F.qi!=null){A.q.splice(F.qi,1);LS.set('queue',A.q)}
   done(F.id?'Correction saved':'Trip sent to office',r.same?'Nothing was changed.':'')})
  .catch(function(e){busy(0);if(netErr(e))return;
   if(F.id){fail('No internet. Corrections need internet – try again.');return}
   if(F.qi!=null){A.q[F.qi]={cid:p.cid,t:p};}else A.q.push({cid:p.cid,t:p});var lost=false;
-  if(!LS.set('queue',A.q)){A.q.forEach(function(x){if(x.t.img){x.t.img='';x.t.thumb='';lost=true}});LS.set('queue',A.q)}
-  done('Saved on your phone','No internet now. It will be sent by itself when internet comes. Keep the app open or open it again later.'+(lost?' (Phone memory is full – the photo could not be kept, only the numbers.)':p.img?' The ticket photo goes with it.':''),true)})}
+  if(!LS.set('queue',A.q)){A.q.forEach(function(x){if(x.t.imgs&&x.t.imgs.length){x.t.imgs=[];lost=true}});LS.set('queue',A.q)}
+  done('Saved on your phone','No internet now. It will be sent by itself when internet comes. Keep the app open or open it again later.'+(lost?' (Phone memory is full – the photos could not be kept, only the numbers.)':(p.imgs||[]).length?' The photos go with it.':''),true)})}
 function done(title,sub,warn){A.view='done';
  $('#app').innerHTML=header()+'<main class="center"><div class="card" style="padding:26px 18px"><div class="okbig">'+(warn?'📶':'✅')+'</div><h2 style="margin:6px 0 2px">'+E(title)+'</h2><div class="ur" style="font-size:16px;color:var(--navy)">'+(warn?'فون میں محفوظ – انٹرنیٹ آنے پر چلی جائے گی':'ٹرپ دفتر پہنچ گئی، شکریہ')+'</div><p style="color:var(--mut)">'+E(sub||'Thank you!')+'</p></div><button class="big" id="nx">➕ Next trip · <span class="ur">اگلی ٹرپ</span></button><div style="height:12px"></div><button class="big ghost" id="hm">My trips · <span class="ur">میری ٹرپس</span></button></main>';
  $('#nx').onclick=function(){openForm(null)};$('#hm').onclick=start}
 
 /* ===== offline queue ===== */
 function openQueued(i){var x=A.q[i];if(!x)return;var t=x.t;
- openForm({date:t.date,route:t.route,item:t.item,size:t.size,truck:t.truck,c:t.c,c40:t.c40,trp:t.trp,trp2:t.trp2,note:t.note},i);F.cid=x.cid;F.checked=t.checked||[];if(t.img){F.pendingImg=t.img;F.thumb=t.thumb||t.img;F.scanInfo='Photo kept on phone.';drawForm()}else if(t.photo)F.photo=t.photo;
+ openForm({date:t.date,route:t.route,item:t.item,size:t.size,truck:t.truck,c:t.c,c40:t.c40,trp:t.trp,trp2:t.trp2,note:t.note},i);F.cid=x.cid;F.checked=t.checked||[];F.second=t.second||[];F.pics=(t.photos||[]).map(function(id){return {id:id,thumb:'icon-192.png'}}).concat((t.imgs||[]).map(function(x){return {img:x.img,thumb:x.thumb,eir:x.eir}}));if(F.pics.length){F.scanInfo='Photos kept on phone.';drawForm()}
  if(x.err)$('#fmsg').innerHTML='<div class="notice r">⚠ '+E(x.err)+'</div>'}
 var flushing=false;
 function flushQueue(){if(flushing||!A.q.length||!A.tok)return;flushing=true;var i=0,sent=0;
  var next=function(){if(i>=A.q.length){flushing=false;LS.set('queue',A.q);if(sent){toast(sent+' saved trip(s) sent ✔');if(A.view==='home')start()}else if(A.view==='home')home();return}
-  var x=A.q[i],up=x.t.img?call('scanTicket',A.tok,x.t.img).then(function(r){if(r&&r.ok)x.t.photo=r.photo;x.t.img='';x.t.thumb='';LS.set('queue',A.q)}):Promise.resolve();
-  up.then(function(){var q=Object.assign({},x.t);delete q.img;delete q.thumb;return call('submitTrip',A.tok,q)}).then(function(r){if(r.ok){A.q.splice(i,1);sent++}else{x.err=r.msg;i++}next()}).catch(function(e){flushing=false;if(netErr(e))return;LS.set('queue',A.q)})};next()}
+  var x=A.q[i],up=upPics(x.t).then(function(){LS.set('queue',A.q)});
+  up.then(function(){var q=Object.assign({},x.t);delete q.imgs;return call('submitTrip',A.tok,q)}).then(function(r){if(r.ok){A.q.splice(i,1);sent++}else{x.err=r.msg;i++}next()}).catch(function(e){flushing=false;if(netErr(e))return;LS.set('queue',A.q)})};next()}
 window.addEventListener('online',function(){flushQueue();if(A.view==='home')home()});window.addEventListener('offline',function(){if(A.view==='home')home()});setInterval(flushQueue,60000);
 start();
 </script>
