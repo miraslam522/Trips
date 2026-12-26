@@ -229,6 +229,13 @@ h3.done .num{background:var(--green)}
 .sec.need{border:2px dashed #e7a3a3}
 .seg.itm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seg.itm button{height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 4px;line-height:1.2}.seg.itm button b{font-size:15px}.seg.itm button .ur{font-size:12.5px;font-weight:600;opacity:.85;line-height:1.7}
 .ihint{margin-top:8px;font-size:13px;font-weight:700;color:#1a5a85}
+/* v18 container photo */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pgrid .pic{position:relative;aspect-ratio:1;width:auto;height:auto;flex:none;border-radius:12px;overflow:hidden;background:#eef2f6}.pgrid .pic img{width:100%;height:100%;object-fit:cover}
+.pgrid .pic span{position:absolute;left:6px;bottom:6px;background:#fff;border-radius:10px;padding:0 6px;font-size:12px}.pgrid .pic button{position:absolute;right:5px;top:5px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:14px}
+.pgrid .addpic{aspect-ratio:1;height:auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed #9fb4c6;border-radius:12px;background:#f7fafc;color:var(--navy);padding:4px;margin:0;width:auto}
+.pgrid .addpic .ic{font-size:26px}.pgrid .addpic b{font-size:13px;line-height:1.2;text-align:center}.pgrid .addpic .ur{font-size:12px}
+.pgrid .addpic.first{grid-column:1/-1;aspect-ratio:auto;min-height:110px;flex-direction:row;gap:12px;border-color:#f2b632;background:#fff8e6}.pgrid .addpic.first .ic{font-size:40px}.pgrid .addpic.first b{font-size:18px}
+.pinfo{margin-top:8px;font-size:13px;font-weight:700;color:#16794a}.pinfo.w{color:#8a5a00}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card{border:1px solid #e3ebf2}
 </style>
@@ -335,7 +342,7 @@ function pdfPage(){A.view='pdf';var d=A.data,t=d.today,ms=[];for(var i=0;i<6;i++
  var draw=function(){$('#app').innerHTML=header('<button class="back" id="bk">← Back</button>')+'<main><div class="card"><div class="ptitle">📄 My trips PDF <span class="ur">میری ٹرپس کی پی ڈی ایف</span></div>'+
   '<div class="psub">Truck: <b>'+E((d.trucks||[d.truck]).join(', '))+'</b> · Driver: <b>'+E(d.name)+'</b></div>'+
   '<div class="lbl">1 · Month <span class="ur">مہینہ</span></div><div class="mgrid">'+ms.map(function(m){var k=+m.slice(5,7)-1;return '<button class="mon'+(A.pm===m?' on':'')+'" data-m="'+m+'"><b>'+MN[k].slice(0,3)+' '+m.slice(0,4)+'</b><span class="ur">'+UM[k]+'</span></button>'}).join('')+'</div>'+
-  '<div class="lbl">2 · EIR photos <span class="ur">EIR کی تصاویر</span></div><button class="phtog'+(A.pph?' on':'')+'" id="pph"><span class="sw"><i></i></span><span><b>'+(A.pph?'With EIR photos':'Without photos')+'</b><small>'+(A.pph?'Each EIR photo is added after the list (bigger file, takes longer)':'Only the trip list (small file, fast)')+'</small><span class="ur">'+(A.pph?'لسٹ کے بعد ہر EIR کی تصویر بھی':'صرف ٹرپس کی لسٹ')+'</span></span></button>'+
+  '<div class="lbl">2 · Photos <span class="ur">تصاویر</span></div><button class="phtog'+(A.pph?' on':'')+'" id="pph"><span class="sw"><i></i></span><span><b>'+(A.pph?'With photos':'Without photos')+'</b><small>'+(A.pph?'Each container photo is added after the list (bigger file, takes longer)':'Only the trip list (small file, fast)')+'</small><span class="ur">'+(A.pph?'لسٹ کے بعد ہر کنٹینر کی تصویر بھی':'صرف ٹرپس کی لسٹ')+'</span></span></button>'+
   '<div style="height:16px"></div><button class="big navy" id="mk">📄 Make PDF <span class="ur">پی ڈی ایف بنائیں</span></button>'+
   (navigator.onLine?'':'<div class="notice a" style="margin-top:12px">📶 Internet is needed to make the PDF. <span class="ur">پی ڈی ایف کے لیے نیٹ ضروری ہے</span></div>')+
   '<div class="hint2">The PDF shows only your truck number, your name and the trips – no company letterhead. You can save it or send it on WhatsApp.<span class="ur">پی ڈی ایف میں صرف گاڑی کا نمبر، آپ کا نام اور ٹرپس ہوں گی۔ اسے محفوظ کریں یا واٹس ایپ پر بھیجیں۔</span></div></div></main>';
@@ -346,7 +353,7 @@ function pdfPage(){A.view='pdf';var d=A.data,t=d.today,ms=[];for(var i=0;i<6;i++
    var bin=atob(r.pdf),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var blob=new Blob([u],{type:'application/pdf'}),file=null;try{file=new File([blob],r.name,{type:'application/pdf'})}catch(e){}
    var url=URL.createObjectURL(blob),canShare=file&&navigator.canShare&&navigator.canShare({files:[file]});
    $('#app').innerHTML=header('<button class="back" id="bk">← Back</button>')+'<main><div class="card center"><div style="font-size:54px">✅</div><div class="ptitle" style="justify-content:center">PDF ready <span class="ur">پی ڈی ایف تیار ہے</span></div>'+
-    '<div class="psub">'+E(r.name)+'<br><b>'+r.trips+'</b> trips'+(A.pph?' · <b>'+r.photos+'</b> EIR photos':'')+'</div>'+
+    '<div class="psub">'+E(r.name)+'<br><b>'+r.trips+'</b> trips'+(A.pph?' · <b>'+r.photos+'</b> photos':'')+'</div>'+
     (canShare?'<button class="big wa" id="sh">🟢 Send on WhatsApp / Share <span class="ur">واٹس ایپ پر بھیجیں</span></button><div style="height:12px"></div>':'')+
     '<a class="big navy" id="dl" href="'+url+'" download="'+E(r.name)+'" style="text-decoration:none">⬇ Save PDF <span class="ur">فون میں محفوظ کریں</span></a><div style="height:12px"></div>'+
     '<a class="big ghost" href="'+url+'" target="_blank" style="text-decoration:none">👁 Open PDF <span class="ur">کھول کر دیکھیں</span></a></div></main>';
@@ -370,39 +377,35 @@ function urI(x){var k=String(x||'').toUpperCase().trim();return (A.data&&A.data.
 function urR(r){return A.data&&A.data.routesUr&&A.data.routesUr[r]||''}
 function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
 function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.item);
- var needPic=d.scan!==false&&!editing,okR=!!F.route,ok1=F.date&&F.truck&&F.item,okP=F.pics.length>0,okc=F.c.some(function(c){return contState(c)[0]==='ok'});
- var MAXP=5,eir=F.pics.filter(function(x){return x.eir})[0],extra=F.pics.filter(function(x){return !x.eir});
- var scan=d.scan===false?'':(eir?'<div class="shot"><img src="'+eir.thumb+'"><div class="t">'+(eir.id?'✔ EIR photo saved':'📶 EIR photo kept on phone')+'<small>'+E(F.scanInfo||'Write the numbers below.')+'</small><small class="ur">نمبر نیچے خود لکھیں</small></div><button id="reshot">Retake</button></div>':
-  '<button class="scan" id="shoot"><span class="ic">📷</span><span><b>Take photo of EIR</b><span class="ur">EIR کی تصویر لیں – تصویر دفتر کو چلی جائے گی</span><small>EIR or container photo · goes to the office with the trip</small></span></button>')+
-  '<div class="pics">'+extra.map(function(x){var k=F.pics.indexOf(x);return '<div class="pic"><img src="'+x.thumb+'"><span>'+(x.id?'✔':'📶')+'</span><button data-rp="'+k+'">✕</button></div>'}).join('')+
-  (F.pics.length<MAXP?'<button class="addpic" id="addPic">📷 ＋ Container photo'+(extra.length?' ('+extra.length+')':'')+'<span class="ur">کنٹینر کی تصویر</span></button>':'')+'</div>'+
-  '<input type="file" id="cam2" accept="image/*" capture="environment" style="display:none">'+'<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">';
+ var needPic=d.needPhoto!==false&&!editing,okR=!!F.route,ok1=F.date&&F.truck&&F.item,okP=F.pics.length>0,okc=F.c.some(function(c){return contState(c)[0]==='ok'});
+ var MAXP=5,P=F.pics;
+ var scan='<div class="pgrid">'+P.map(function(x,k){return '<div class="pic"><img src="'+x.thumb+'"><span>'+(x.id?'✔':'📶')+'</span><button data-rp="'+k+'">✕</button></div>'}).join('')+
+  (P.length<MAXP?'<button class="addpic'+(P.length?'':' first')+'" id="addPic"><span class="ic">📷</span><b>'+(P.length?'＋ Another photo':'Take container photo')+'</b><span class="ur">'+(P.length?'اور تصویر':'کنٹینر کی تصویر لیں')+'</span></button>':'')+'</div>'+
+  (P.length?'<div class="pinfo">'+(P.every(function(x){return x.id})?'✔ Photo saved in the office folder · تصویر دفتر پہنچ گئی':'📶 Photo kept on the phone – it goes with the trip · تصویر ٹرپ کے ساتھ جائے گی')+'</div>':'<div class="pinfo w">Show the container number in the photo · تصویر میں کنٹینر نمبر نظر آئے</div>')+
+  '<input type="file" id="cam2" accept="image/*" capture="environment" style="display:none">';
  $('#app').innerHTML=header('<button class="back" id="bk">✕ Close</button>')+'<main>'+(editing?'<div class="notice b">✏️ Correcting trip · <span class="ur">ٹرپ درست کریں</span></div>':'')+
  '<div class="fx">'+
  '<div class="sec srt'+(okR?' done':'')+'"><div class="hd'+(okR?' ok':'')+'"><span class="n">1</span>Route<span class="ur">روٹ – کہاں سے کہاں</span><span class="r req">required</span></div>'+
   '<button type="button" id="rt" class="rpick big1'+(F.route?'':' empty')+'">'+(F.route?'<b>'+E(F.route)+'</b>'+(urR(F.route)?'<span class="ur">'+E(urR(F.route))+'</span>':''):'<b>👉 Choose route…</b><span class="ur">پہلے روٹ چنیں</span>')+'</button></div>'+
- '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">2</span>Date, truck &amp; item<span class="ur">تاریخ، گاڑی اور سامان</span></div><div class="g2">'+
+ (scan?'<div class="sec'+(needPic&&!okP?' need':'')+'"><div class="hd'+(okP?' ok':'')+'"><span class="n">2</span>Container photo<span class="ur">کنٹینر کی تصویر</span>'+(needPic?'<span class="r req">required</span>':'')+'</div>'+scan+'</div>':'')+
+ '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">3</span>Date, truck &amp; item<span class="ur">تاریخ، گاڑی اور سامان</span></div><div class="g2">'+
   '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
   '<div class="fld">'+cap('Truck','گاڑی')+'<button type="button" id="trk" class="rpick'+(d.trucks.length<2?' one':'')+'" style="min-height:50px;padding-top:12px"><b>'+E(F.truck||'Truck')+'</b></button></div></div>'+
   '<div class="fld" style="margin-top:10px">'+cap('Item','آئٹم')+'<div class="seg itm">'+d.items.map(function(z){return'<button class="'+(F.item===z?'on':'')+'" data-item="'+E(z)+'"><b>'+E(z)+'</b>'+(urI(z)?'<span class="ur">'+E(urI(z))+'</span>':'')+'</button>'}).join('')+'</div></div>'+
   '<div class="ihint">'+(bog?'BOGGIE = 2 containers · <span class="ur">دو کنٹینر</span>':F.item?'1 container · <span class="ur">ایک کنٹینر</span>':'')+'</div></div>'+
- (scan?'<div class="sec'+(needPic&&!okP?' need':'')+'"><div class="hd'+(okP?' ok':'')+'"><span class="n">3</span>Photo<span class="ur">EIR / کنٹینر کی تصویر</span>'+(needPic?'<span class="r req">required</span>':'')+'</div>'+scan+'</div>':'')+
- '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">'+(scan?4:3)+'</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
+ '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">4</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
   F.c.map(function(c,i){return'<div class="ct" id="cr'+i+'"><div class="box"><span>'+(i+1)+'</span><input id="c'+i+'" value="'+E(c)+'" placeholder="Container no." autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14"><i id="ci'+i+'"></i></div>'+(bog?'<button class="t40'+(F.c40.indexOf(String(i+1))>=0?' on':'')+'" data-t40="'+(i+1)+'">40 FT</button>':'')+(i>0?'<button class="x" data-rc="'+i+'">✕</button>':'')+'</div><div class="msg" id="cs'+i+'"></div>'}).join('')+
   (F.c.length<4?'<button class="lnk" id="addC">＋ Add container '+(F.c.length+1)+' <span class="ur">اور کنٹینر</span></button>':'')+'</div>'+
- '<div class="sec"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">'+(scan?5:4)+'</span>TRP number<span class="ur">ٹی آر پی نمبر</span><span class="r">Trip ID</span></div>'+
+ '<div class="sec"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">5</span>TRP number<span class="ur">ٹی آر پی نمبر</span><span class="r">Trip ID</span></div>'+
   '<div class="tp" id="tw1"><b>TRP-</b><input id="trp" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp)+'" placeholder="numbers" maxlength="9"></div>'+
   (F.showT2?'<div style="margin-top:10px">'+cap('TRP 2','دوسرا ٹی آر پی')+'</div><div class="ct"><div class="tp" id="tw2" style="flex:1"><b>TRP-</b><input id="trp2" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp2)+'" placeholder="numbers" maxlength="9"></div><button class="x" id="rmT2">✕</button></div>':'')+
   (F.showT2?'':'<button class="lnk" id="addT" style="margin-top:6px">＋ Add TRP 2 <span class="ur">دوسرا ٹی آر پی</span></button>')+'</div>'+
- '<div class="sec"><div class="hd"><span class="n">'+(scan?6:5)+'</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
+ '<div class="sec"><div class="hd"><span class="n">6</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
  '</div><div id="fmsg"></div><div class="sendbar"><button class="big" id="go">'+(editing?'💾 Save correction · <span class="ur">محفوظ کریں</span>':'✔ Check &amp; send · <span class="ur">بھیجیں</span>')+'</button></div></main>';
  $('#bk').onclick=function(){dlg('Close without sending?','What you wrote will be lost. <span class="ur">لکھا ہوا ختم ہو جائے گا</span>',[{k:1,l:'Yes, close',c:'navy'},{k:0,l:'No, stay',c:'ghost'}]).then(function(k){if(k)home()})};
  $('#trk').onclick=function(){if(A.data.trucks.length<2){toast('This is your truck. For another truck call the office. · دوسری گاڑی کے لیے دفتر کو فون کریں',3500);return}pickList('Choose truck','گاڑی چنیں',A.data.trucks,function(){return ''},F.truck,function(v){F.truck=v;drawForm()})};
  $('#dt').onchange=function(){F.date=this.value;drawForm()};
  $('#rt').onclick=function(){pickList('Choose route','روٹ چنیں',A.data.routes,urR,F.route,function(v){F.route=v;LS.set('lastRoute',v);drawForm()})};
- if($('#shoot'))$('#shoot').onclick=function(){$('#cam').click()};
- if($('#reshot'))$('#reshot').onclick=function(){$('#cam').click()};
- if($('#cam'))$('#cam').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)scanPhoto(f)};
  if($('#addPic'))$('#addPic').onclick=function(){$('#cam2').click()};
  if($('#cam2'))$('#cam2').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)addPhoto(f)};
  if($('#addT'))$('#addT').onclick=function(){F.showT2=true;drawForm();$('#trp2').focus()};
@@ -431,10 +434,10 @@ function shrink(file,mx,qq){return new Promise(function(res,rej){var img=new Ima
 function setEir(o){F.pics=F.pics.filter(function(x){return !x.eir});o.eir=1;F.pics.unshift(o)}
 function keepPhoto(file){shrink(file,1250,0.72).then(function(im){busy(0);setEir({img:im.full,thumb:im.thumb});
   F.scanInfo='No internet – photo kept on this phone. It goes with the trip when internet comes. Write the numbers now.';drawForm();toast('📷 Photo kept on phone',3000)}).catch(function(){busy(0);toast('Photo not readable – take it again')})}
-function addPhoto(file){busy(1,'Saving photo…');shrink(file,1250,0.72).then(function(im){busy(0);var o={img:im.full,thumb:im.thumb};F.pics.push(o);drawForm();
+function addPhoto(file){busy(1,'Saving photo… · تصویر محفوظ ہو رہی ہے');shrink(file,1100,0.7).then(function(im){busy(0);var o={img:im.full,thumb:im.thumb};F.pics.push(o);drawForm();
   if(navigator.onLine)call('uploadPhoto',A.tok,im.full).then(function(r){if(r&&r.ok){o.id=r.photo;o.img='';if(A.view==='form')drawForm()}}).catch(function(){})})
  .catch(function(){busy(0);toast('Photo not readable – take it again')})}
-/* EIR photo only – no reading of numbers (it was too slow). Photo is saved at once and goes to the office with the trip. */
+/* old EIR photo function – not used any more */
 function scanPhoto(file){busy(1,'Saving photo… · تصویر محفوظ ہو رہی ہے');shrink(file,1250,0.72).then(function(im){busy(0);var o={img:im.full,thumb:im.thumb};setEir(o);
   F.scanInfo=navigator.onLine?'Photo saved. Write the container, date and TRP below.':'No internet – photo kept on this phone. It goes with the trip when internet comes.';drawForm();toast('📷 EIR photo saved',2500);
   if(navigator.onLine)call('uploadPhoto',A.tok,im.full).then(function(r){if(r&&r.ok){o.id=r.photo;o.img='';if(A.view==='form')drawForm()}}).catch(function(){})})
@@ -442,11 +445,11 @@ function scanPhoto(file){busy(1,'Saving photo… · تصویر محفوظ ہو �
 function payload(){var c=F.c.map(normC).filter(String);return{cid:F.cid,date:F.date,route:F.route,item:F.item,size:/BOG/i.test(F.item)?'':F.size,truck:F.truck,c:c,c40:F.c40.filter(function(x){return +x<=c.length}).sort().join(''),trp:F.trp,trp2:F.showT2?F.trp2:'',note:F.note,checked:F.checked,second:F.second||[],photos:F.pics.filter(function(x){return x.id}).map(function(x){return x.id}),imgs:F.pics.filter(function(x){return !x.id&&x.img}).map(function(x){return {img:x.img,thumb:x.thumb,eir:x.eir?1:0}})}}
 function fail(msg,where){$('#fmsg').innerHTML='<div class="notice r">⚠ '+E(msg)+'</div>';var el=where&&$(where);(el||$('#fmsg')).scrollIntoView({behavior:'smooth',block:'center'});if(el&&el.focus)setTimeout(function(){el.focus()},300)}
 function review(){var p=payload();
- var nP=A.data.scan!==false&&!F.id;
+ var nP=A.data.needPhoto!==false&&!F.id;
  if(!p.route)return fail('Choose the route first (step 1). · پہلے روٹ چنیں','#rt');
- if(!p.date)return fail('Choose the date (step 2).');
- if(!p.item)return fail('Choose the item (step 2).');
- if(nP&&!F.pics.length)return fail('Take a photo of the EIR or the container (step 3). · تصویر لازمی ہے','#shoot');
+ if(nP&&!F.pics.length)return fail('Take a photo of the container (step 2). · کنٹینر کی تصویر لازمی ہے','#addPic');
+ if(!p.date)return fail('Choose the date (step 3).');
+ if(!p.item)return fail('Choose the item (step 3) – DRY, BOGGIE, EMPTY… · آئٹم چنیں');
  if(!p.c.length)return fail('Write the container number. · کنٹینر نمبر لکھیں','#c0');
  for(var i=0;i<p.c.length;i++){var s=contState(p.c[i]);if(s[0]!=='ok'&&!(s[1].indexOf('wrong')>=0&&F.checked.indexOf(p.c[i])>=0)){
   if(s[1].indexOf('wrong')>=0)return dlg('Check container '+(i+1),'<b style="font-size:22px;letter-spacing:.05em">'+E(p.c[i])+'</b><br><br>The last number does not match – usually one letter or number is wrong. Please look at the container again.<br><span class="ur">نمبر غلط لگ رہا ہے، کنٹینر پر دوبارہ دیکھیں</span>',[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:'ghost'}]).then(function(k){if(k==='ok'){F.checked.push(p.c[i]);review()}else{var el=$('#c'+i);el.focus();el.scrollIntoView({block:'center'})}});
