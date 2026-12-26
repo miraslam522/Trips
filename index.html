@@ -238,6 +238,28 @@ h3.done .num{background:var(--green)}
 .pinfo{margin-top:8px;font-size:13px;font-weight:700;color:#16794a}.pinfo.w{color:#8a5a00}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card{border:1px solid #e3ebf2}
+
+/* ---- v29: big CONTAINER and TRP headings ---- */
+.fx .sec.key{margin:12px 10px;padding:0 0 14px;border:2px solid var(--k);border-radius:18px;background:var(--kb);overflow:hidden}
+.fx .sec.kc{--k:#1a5a85;--kb:#f3f8fc}.fx .sec.kp{--k:#c77f0a;--kb:#fffaf0}
+.fx .key .hd{background:var(--k);color:#fff;padding:9px 14px;margin:0 0 14px;gap:12px;letter-spacing:0;text-transform:none}
+.fx .key .hd .n,.fx .key .hd.ok .n{width:34px;height:34px;border-radius:11px;background:#fff;color:var(--k);font-size:18px;font-weight:900;flex:none}
+.fx .key .hd.ok .n{background:var(--green);color:#fff}
+.key .kt{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;column-gap:12px}
+.key .kt b{font-size:24px;font-weight:900;letter-spacing:.04em;line-height:1.2}
+.key .hd .kt .ur{font-size:17px;font-weight:700;color:#fff;margin:0;line-height:2}
+.key .hd .r{color:#fff;opacity:.9;font-size:11px;line-height:1.3;text-align:right;flex:none}
+.key>.ct,.key>.tp,.key>.msg,.key>.lnk,.key>div:not(.hd):not(.ct):not(.tp):not(.msg){margin-left:14px;margin-right:14px}
+.key .ct .box,.key .tp{height:56px;background:#fff;border:2px solid #cbd8e2;border-radius:14px}
+.key.kp .tp{border-color:#ecd3a3}.key .ct.ok .box,.key .tp.ok{border-color:#3fae76;background:#f4fbf7}.key .ct.bad .box,.key .tp.bad{border-color:#e46b6b;background:#fff6f6}
+.key .box:focus-within,.key .tp:focus-within{border-color:var(--k);box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 16%,transparent)}
+.key .ct .box span{width:34px;font-size:13px;color:var(--k);background:var(--kb)}
+.key .tp b{align-self:stretch;display:flex;align-items:center;padding:0 10px;margin-right:12px;font-size:13px;letter-spacing:.03em;color:var(--k);background:#fdf1d8;border-right:1px solid #ecd3a3}
+.key .ct .box input,.key .tp input{font-size:17px;letter-spacing:.06em}
+.key input::placeholder{font:500 13.5px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#94a3ae}
+.key .lnk{font-size:15px;color:var(--k)}.key .ct .x{height:56px}
+@media(max-width:440px){.key.kc .hd .r{display:none}}
+@media(max-width:365px){.key .kt b{font-size:22px}.key .ct .box input{font-size:15.5px;letter-spacing:.02em;padding:0 6px 0 10px}.key .ct .x{width:38px}}
 </style>
 </head>
 <body>
@@ -364,15 +386,18 @@ function pdfPage(){A.view='pdf';var d=A.data,t=d.today,ms=[];for(var i=0;i<6;i++
 /* ===== trip form ===== */
 var F;
 function openForm(t,queued,copy){var d=A.data;
- F={id:t&&queued==null&&!copy?t.id:'',pics:[],scanInfo:'',qi:queued,date:t?t.date:d.today,route:t?t.route:LS.get('lastRoute',''),item:t?t.item:'',size:t?t.size:'',truck:t?t.truck:d.truck,
-  c:t?(t.c||[]).slice():[''],c40:String(t&&t.c40||'').replace(/\D/g,'').split('').filter(String),trp:t?String(t.trp||'').replace(/\D/g,''):'',trp2:t?String(t.trp2||'').replace(/\D/g,''):'',note:t?t.note||'':'',showT2:!!(t&&t.trp2),checked:[],allR:false};
+ F={id:t&&queued==null&&!copy?t.id:'',pics:[],scanInfo:'',qi:queued,date:t?t.date:d.today,route:t?t.route:LS.get('lastRoute',''),item:t?no40(t.item):'',size:t?t.size:'',truck:t?t.truck:d.truck,
+  c:t?(t.c||[]).slice():[''],c40:[],trp:t?String(t.trp||'').replace(/\D/g,''):'',trp2:t?String(t.trp2||'').replace(/\D/g,''):'',note:t?t.note||'':'',showT2:!!(t&&t.trp2),checked:[],allR:false};
  if(!F.c.length)F.c=[''];drawForm()}
 function opts(list,cur,ph,lab){lab=lab||{};return '<option value="">'+E(ph)+'</option>'+list.map(function(x){return'<option value="'+E(x)+'"'+(x===cur?' selected':'')+'>'+E(x)+(lab[x]&&x!==cur?'  —  '+E(lab[x]):'')+'</option>'}).join('')+(cur&&list.indexOf(cur)<0?'<option selected>'+E(cur)+'</option>':'')}
 function pickList(t,tu,list,lab,cur,cb){
  $('#dlgBox').innerHTML='<h4>'+E(t)+' <span class="ur" style="font-size:15px">'+E(tu)+'</span></h4><div class="rlist">'+list.map(function(r,i){return '<button type="button" class="ritem'+(r===cur?' on':'')+'" data-ri="'+i+'"><b>'+E(r)+'</b>'+(lab(r)?'<span class="ur">'+E(lab(r))+'</span>':'')+'</button>'}).join('')+'</div><div class="btns" style="margin-top:12px"><button class="big ghost" data-ri="x">Close</button></div>';
  $('#dlg').classList.add('on');var sel=document.querySelector('#dlgBox .ritem.on');if(sel)sel.scrollIntoView({block:'center'});
  $('#dlgBox').onclick=function(e){var b=e.target.closest('[data-ri]');if(!b)return;$('#dlg').classList.remove('on');$('#dlgBox').onclick=null;if(b.dataset.ri==='x')return;cb(list[+b.dataset.ri])}}
-var UR_ITEM={'DRY':'ڈرائی – عام سامان','EMPTY':'خالی کنٹینر','LADEN':'لوڈڈ – بھرا ہوا','BOGGIE':'بوگی – دو کنٹینر','REEFER':'ریفر – ٹھنڈا کنٹینر','OTHER':'کوئی اور','BOGGIE 40FT':'بوگی 40 فٹ','BOGGIE 40 FT':'بوگی 40 فٹ','FLAT RACK':'فلیٹ ریک','OPEN TOP':'اوپن ٹاپ'};
+var UR_ITEM={'DRY':'ڈرائی – عام سامان','EMPTY':'خالی کنٹینر','LADEN':'لوڈڈ – بھرا ہوا','BOGGIE':'بوگی – دو کنٹینر','REEFER':'ریفر – ٹھنڈا کنٹینر','OTHER':'کوئی اور','FLAT RACK':'فلیٹ ریک','OPEN TOP':'اوپن ٹاپ'};
+/* 40 FT boggie is not used any more */
+function no40(x){return /BOG/i.test(x||'')&&/40/.test(x)?'BOGGIE':x||''}
+function itemList(){var o=[];(A.data&&A.data.items||[]).forEach(function(x){if(String(x).trim()&&!(/BOG/i.test(x)&&/40/.test(x)))o.push(x)});return o}
 function urI(x){var k=String(x||'').toUpperCase().trim();return (A.data&&A.data.itemsUr&&A.data.itemsUr[x])||UR_ITEM[k]||''}
 function urR(r){return A.data&&A.data.routesUr&&A.data.routesUr[r]||''}
 function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
@@ -391,14 +416,14 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
  '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">3</span>Date, truck &amp; item<span class="ur">تاریخ، گاڑی اور سامان</span></div><div class="g2">'+
   '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
   '<div class="fld">'+cap('Truck','گاڑی')+'<button type="button" id="trk" class="rpick'+(d.trucks.length<2?' one':'')+'" style="min-height:50px;padding-top:12px"><b>'+E(F.truck||'Truck')+'</b></button></div></div>'+
-  '<div class="fld" style="margin-top:10px">'+cap('Item','آئٹم')+'<div class="seg itm">'+d.items.map(function(z){return'<button class="'+(F.item===z?'on':'')+'" data-item="'+E(z)+'"><b>'+E(z)+'</b>'+(urI(z)?'<span class="ur">'+E(urI(z))+'</span>':'')+'</button>'}).join('')+'</div></div>'+
+  '<div class="fld" style="margin-top:10px">'+cap('Item','آئٹم')+'<div class="seg itm">'+itemList().map(function(z){return'<button class="'+(F.item===z?'on':'')+'" data-item="'+E(z)+'"><b>'+E(z)+'</b>'+(urI(z)?'<span class="ur">'+E(urI(z))+'</span>':'')+'</button>'}).join('')+'</div></div>'+
   '<div class="ihint">'+(bog?'BOGGIE = 2 containers · <span class="ur">دو کنٹینر</span>':F.item?'1 container · <span class="ur">ایک کنٹینر</span>':'')+'</div></div>'+
- '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">4</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
-  F.c.map(function(c,i){return'<div class="ct" id="cr'+i+'"><div class="box"><span>'+(i+1)+'</span><input id="c'+i+'" value="'+E(c)+'" placeholder="Container no." autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14"><i id="ci'+i+'"></i></div>'+(bog?'<button class="t40'+(F.c40.indexOf(String(i+1))>=0?' on':'')+'" data-t40="'+(i+1)+'">40 FT</button>':'')+(i>0?'<button class="x" data-rc="'+i+'">✕</button>':'')+'</div><div class="msg" id="cs'+i+'"></div>'}).join('')+
+ '<div class="sec key kc'+(okc?' done':'')+'"><div class="hd'+(okc?' ok':'')+'"><span class="n">4</span><div class="kt"><b>CONTAINER</b><span class="ur">کنٹینر نمبر</span></div><span class="r">4 letters +<br>7 numbers</span></div>'+
+  F.c.map(function(c,i){return'<div class="ct" id="cr'+i+'"><div class="box"><span>'+(i+1)+'</span><input id="c'+i+'" value="'+E(c)+'" placeholder="Write container no." autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14"><i id="ci'+i+'"></i></div>'+(i>0?'<button class="x" data-rc="'+i+'">✕</button>':'')+'</div><div class="msg" id="cs'+i+'"></div>'}).join('')+
   (F.c.length<4?'<button class="lnk" id="addC">＋ Add container '+(F.c.length+1)+' <span class="ur">اور کنٹینر</span></button>':'')+'</div>'+
- '<div class="sec"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">5</span>TRP number<span class="ur">ٹی آر پی نمبر</span><span class="r">Trip ID</span></div>'+
-  '<div class="tp" id="tw1"><b>TRP-</b><input id="trp" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp)+'" placeholder="numbers" maxlength="9"></div>'+
-  (F.showT2?'<div style="margin-top:10px">'+cap('TRP 2','دوسرا ٹی آر پی')+'</div><div class="ct"><div class="tp" id="tw2" style="flex:1"><b>TRP-</b><input id="trp2" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp2)+'" placeholder="numbers" maxlength="9"></div><button class="x" id="rmT2">✕</button></div>':'')+
+ '<div class="sec key kp'+(F.trp.length>=4?' done':'')+'"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">5</span><div class="kt"><b>TRP</b><span class="ur">ٹی آر پی نمبر</span></div><span class="r">only<br>numbers</span></div>'+
+  '<div class="tp" id="tw1"><b>TRP-</b><input id="trp" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp)+'" placeholder="Write number" maxlength="9"></div>'+
+  (F.showT2?'<div style="margin-top:10px">'+cap('TRP 2','دوسرا ٹی آر پی')+'</div><div class="ct"><div class="tp" id="tw2" style="flex:1"><b>TRP-</b><input id="trp2" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp2)+'" placeholder="Write number" maxlength="9"></div><button class="x" id="rmT2">✕</button></div>':'')+
   (F.showT2?'':'<button class="lnk" id="addT" style="margin-top:6px">＋ Add TRP 2 <span class="ur">دوسرا ٹی آر پی</span></button>')+'</div>'+
  '<div class="sec"><div class="hd"><span class="n">6</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
  '</div><div id="fmsg"></div><div class="sendbar"><button class="big" id="go">'+(editing?'💾 Save correction · <span class="ur">محفوظ کریں</span>':'✔ Check &amp; send · <span class="ur">بھیجیں</span>')+'</button></div></main>';
@@ -413,13 +438,12 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
  if($('#addC'))$('#addC').onclick=function(){F.c.push('');drawForm();$('#c'+(F.c.length-1)).focus()};
  document.querySelector('main').onclick=function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset;
   if(s.item){F.item=s.item;F.size='';if(/BOG/i.test(s.item)&&F.c.length<2)F.c.push('');drawForm()}
-  else if(s.t40){var i=F.c40.indexOf(s.t40);if(i>=0)F.c40.splice(i,1);else F.c40.push(s.t40);drawForm()}
   else if(s.rp){F.pics.splice(+s.rp,1);drawForm()}
   else if(s.rc){var n=+s.rc;F.c.splice(n,1);F.c40=F.c40.filter(function(x){return +x!==n+1}).map(function(x){return +x>n+1?String(+x-1):x});drawForm()}};
  F.c.forEach(function(c,i){var el=$('#c'+i);var upd=function(){var p=el.selectionStart,v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(el.value!==v){el.value=v;try{el.setSelectionRange(Math.min(p,v.length),Math.min(p,v.length))}catch(e){}}F.c[i]=v;var s=contState(v);
-  $('#cr'+i).className='ct '+(s[0]==='mid'?'':s[0]);$('#cs'+i).className='msg '+s[0];$('#cs'+i).textContent=s[1];$('#ci'+i).textContent=s[0]==='ok'?'✅':s[0]==='bad'&&v.length>=11?'⚠️':''};
+  $('#cr'+i).className='ct '+(s[0]==='mid'?'':s[0]);$('#cs'+i).className='msg '+s[0];$('#cs'+i).textContent=s[1];$('#ci'+i).textContent=s[0]==='ok'?'✅':s[0]==='bad'&&v.length>=11?'⚠️':'';var sc=el.closest('.sec'),hd=sc&&sc.querySelector('.hd'),any=F.c.some(function(x){return contState(x)[0]==='ok'});if(hd){hd.classList.toggle('ok',any);sc.classList.toggle('done',any)}};
   el.oninput=upd;upd()});
- var tw=function(id,w,key){var el=$('#'+id);if(!el)return;var u=function(){var v=el.value.replace(/\D/g,'');if(v!==el.value)el.value=v;F[key]=v;$('#'+w).className='tp'+(v.length>=4?' ok':v?' bad':'')};el.oninput=u;u()};
+ var tw=function(id,w,key){var el=$('#'+id);if(!el)return;var u=function(){var v=el.value.replace(/\D/g,'');if(v!==el.value)el.value=v;F[key]=v;$('#'+w).className='tp'+(v.length>=4?' ok':v?' bad':'');if(key==='trp'){var sc=$('#'+w).closest('.sec'),hd=sc&&sc.querySelector('.hd');if(hd){hd.classList.toggle('ok',v.length>=4);sc.classList.toggle('done',v.length>=4)}}};el.oninput=u;u()};
  tw('trp','tw1','trp');tw('trp2','tw2','trp2');
  $('#note').oninput=function(){F.note=this.value};
  $('#go').onclick=review;
@@ -455,7 +479,7 @@ function review(){var p=payload();
   if(s[1].indexOf('wrong')>=0)return dlg('Check container '+(i+1),'<b style="font-size:22px;letter-spacing:.05em">'+E(p.c[i])+'</b><br><br>The last number does not match – usually one letter or number is wrong. Please look at the container again.<br><span class="ur">نمبر غلط لگ رہا ہے، کنٹینر پر دوبارہ دیکھیں</span>',[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:'ghost'}]).then(function(k){if(k==='ok'){F.checked.push(p.c[i]);review()}else{var el=$('#c'+i);el.focus();el.scrollIntoView({block:'center'})}});
   return fail('Container '+(i+1)+': '+s[1],'#c'+i)}}
  if(p.c.some(function(c,i){return p.c.indexOf(c)!==i}))return fail('The same container is written twice.');
- if(p.c.length>=2&&!/BOG/i.test(p.item)){var bi=A.data.items.filter(function(x){return/^BOGGIE$/i.test(x)})[0]||A.data.items.filter(function(x){return/BOG/i.test(x)})[0];
+ if(p.c.length>=2&&!/BOG/i.test(p.item)){var bi=A.data.items.filter(function(x){return/^BOGGIE$/i.test(x)})[0]||itemList().filter(function(x){return/BOG/i.test(x)})[0];
   if(bi)return dlg(p.c.length+' containers','You wrote '+p.c.length+' containers, so this is a <b>BOGGIE</b> trip.',[{k:1,l:'Yes, make it BOGGIE',c:''},{k:0,l:'Go back',c:'ghost'}]).then(function(k){if(k){F.item=bi;drawForm();review()}})}
  if(/BOG/i.test(p.item)&&p.c.length<2&&!F.okOne)return dlg('BOGGIE with 1 container?','BOGGIE normally has 2 containers. Add the second container, or change the item.',[{k:'add',l:'➕ Add container 2',c:'navy'},{k:'ok',l:'Only 1 is correct',c:'ghost'}]).then(function(k){if(k==='ok'){F.okOne=1;review()}else{if(F.c.length<2)F.c.push('');drawForm();$('#c1').focus()}});
  if(p.trp&&p.trp.length<4)return fail('TRP number is too short.','#trp');
