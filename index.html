@@ -203,6 +203,27 @@ h3.done .num{background:var(--green)}
 .rpick.one:after{display:none}
 .outbtn{margin-top:10px;border:1.5px solid #c9d6e0;background:#fff;color:var(--navy);border-radius:12px;padding:10px 22px;font-size:16px;font-weight:700}
 .outbtn .ur{font-size:14px}
+/* ---- v16 polish ---- */
+.top{background:radial-gradient(120% 140% at 0% 0%,#1d6aa3 0%,#0f3d5e 55%,#0a2a44 100%);border-bottom:3px solid #f2b632}
+.tiles{gap:10px}.tile{position:relative;overflow:hidden;padding:12px 12px 10px;border:1px solid #e3ebf2}.tile i{position:absolute;right:8px;top:8px;font-style:normal;font-size:18px;opacity:.9}
+.tile.tl1{background:linear-gradient(160deg,#fff,#eef7ff)}.tile.tl2{background:linear-gradient(160deg,#fff,#eefaf3)}.tile.tl3{background:linear-gradient(160deg,#fff,#fff6e6)}
+.tile b{font-size:28px}
+.big{background:linear-gradient(180deg,#1cb566,#13924f);box-shadow:0 4px 0 #0b6f3a,0 8px 18px #16a05a33}
+.big.navy{background:linear-gradient(180deg,#1a5a85,#0f3d5e);box-shadow:0 4px 0 #082a42,0 8px 18px #0f3d5e33}
+.big.ghost{background:#fff}.big.wa{background:linear-gradient(180deg,#2fe073,#1fbf5c)}
+.big:active,.trip:active,.pdfbtn:active,.mon:active{transform:translateY(2px)}
+.trip.t2{display:flex;gap:12px;align-items:stretch;padding:12px 12px 12px 16px;border-radius:18px;box-shadow:0 1px 2px #0f3d5e12,0 6px 18px #0f3d5e10;animation:tin .35s ease both}
+.trip.t2 .dbx{flex:none;width:54px;border-radius:14px;background:#f1f6fa;border:1px solid #e1eaf1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;color:var(--navy)}
+.trip.t2 .dbx b{font-size:22px;line-height:1}.trip.t2 .dbx span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--navy2)}.trip.t2 .dbx small{font-size:10.5px;color:var(--mut)}
+.trip.t2 .tb{flex:1;min-width:0}.trip.t2 .l1{align-items:flex-start}.trip.t2 .rtn{font-size:16.5px;color:#13212c;line-height:1.3}
+.trip.t2 .rur{display:inline-block;margin-top:3px;font-size:13.5px;font-weight:700;color:#0f3d5e;background:#fff4c7;border-radius:7px;padding:0 8px;line-height:1.9}
+.trip.t2 .l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;font-family:inherit;word-break:normal;line-height:1.3}
+.trip.t2 .l2 span{display:inline-block;line-height:1.4;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;background:#f1f5f8;border-radius:8px;padding:3px 8px;color:#2a3a46}
+.trip.t2 .l2 .tq{background:#eef4ff;color:#1a4a85}.trip.t2 .l2 .ph{background:#e9f8ef}
+.trip.t2 .onote{margin-top:7px;color:#a11d1d;font-weight:700;font-size:13.5px;background:#fff1f1;border-radius:8px;padding:5px 8px}
+.trip.t2 .onote.ok{color:#0f3d5e;background:#eaf3ff}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{border:1px solid #e3ebf2}
 </style>
 </head>
 <body>
@@ -273,12 +294,16 @@ var STX={NEW:['p-NEW','Sent – waiting'],'IN OFFICE':['p-OK','✔ In office'],C
 function qHtml(){return A.q.length?'<div class="notice a">📶 '+A.q.length+' trip'+(A.q.length>1?'s':'')+' saved on this phone – will send by itself when internet comes.'+(A.q.some(function(x){return x.err})?'<br><b>One trip needs fixing – tap it below.</b>':'')+'</div>'+A.q.map(function(x,i){return tripCard({date:x.t.date,route:x.t.route,c:x.t.c,trp:x.t.trp?'TRP-'+x.t.trp:'',status:'Q',err:x.err,photo:(x.t.imgs||[]).length||(x.t.photos||[]).length},'q'+i)}).join(''):''}
 var BAR={'p-NEW':'#5b8db8','p-OK':'#16a05a','p-CHG':'#e69a12','p-REJ':'#d93838','p-CXL':'#aab4bd','p-Q':'#e69a12'};
 function tripCard(t,key){var s=t.status==='Q'?['p-Q',t.err?'⚠ Fix needed':'📶 Not sent yet']:(STX[t.status]||['p-NEW',t.status]);
- return '<button class="trip" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="l1"><span>'+E(nice(t.date))+' · '+E(t.route)+(urR(t.route)?' <span class="ur" style="font-size:12.5px">'+E(urR(t.route))+'</span>':'')+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div><div class="l2">'+E((t.c||[]).join(' + '))+(t.trp?' · '+E(t.trp):'')+(t.trp2?' · '+E(t.trp2):'')+(t.photo?' · 📷':'')+'</div>'+(t.office?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="l2" style="color:#a11d1d;font-weight:700;font-family:inherit">'+E(t.err)+'</div>':'')+'</button>'}
+ var dd=t.date?new Date(t.date+'T00:00:00Z'):null,M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],u=urR(t.route);
+ return '<button class="trip t2" style="--bar:'+(BAR[s[0]]||'#c9d6e0')+'" data-t="'+key+'"><div class="dbx">'+(dd?'<b>'+dd.getUTCDate()+'</b><span>'+M[dd.getUTCMonth()]+'</span><small>'+W[dd.getUTCDay()]+'</small>':'')+'</div><div class="tb">'+
+  '<div class="l1"><span class="rtn">'+E(t.route)+'</span><span class="pill '+s[0]+'">'+E(s[1])+'</span></div>'+(u?'<div class="rur ur">'+E(u)+'</div>':'')+
+  '<div class="l2">'+((t.c||[]).length?'<span class="cn">'+E((t.c||[]).join(' + '))+'</span>':'')+(t.trp?'<span class="tq">'+E(t.trp)+'</span>':'')+(t.trp2?'<span class="tq">'+E(t.trp2)+'</span>':'')+(t.photo?'<span class="ph">📷</span>':'')+'</div>'+
+  (t.office?'<div class="onote'+(t.status==='IN OFFICE'?' ok':'')+'">'+(t.status==='IN OFFICE'?'✏️ ':'')+'Office: '+E(t.office)+'</div>':'')+(t.err?'<div class="onote">'+E(t.err)+'</div>':'')+'</div></button>'}
 function header(right){var d=A.data||{};return '<div class="top"><div class="brand"><div class="logo">'+LOGO_MARK+'</div><div><div class="bt">MIR ASLAM</div><div class="bn">'+E(d.name||'Driver Trips')+'</div></div><div class="who">'+(right||'<span class="tk">🚛 '+E(d.truck||'')+'</span>')+'</div></div></div>'}
 function lastTrip(){return (A.data.trips||[]).filter(function(t){return ['CANCELLED','REJECTED'].indexOf(t.status)<0})[0]}
 function home(){A.view='home';var d=A.data,st=d.stats||{today:0,month:0,waiting:0},lt=lastTrip();
  $('#app').innerHTML=header()+'<main>'+(navigator.onLine?'':'<div class="notice a">📶 No internet – you can still write trips. They go to the office when internet comes. <span class="ur">نیٹ نہیں – ٹرپ لکھیں، نیٹ آنے پر خود چلی جائے گی</span></div>')+(d.message?'<div class="ann">📢 <div>'+E(d.message)+'</div></div>':'')+
- '<div class="tiles"><div class="tile"><span>Today</span><b>'+st.today+'</b><span class="ur">آج</span></div><div class="tile"><span>This month</span><b>'+st.month+'</b><span class="ur">اس مہینے</span></div><div class="tile"><span>Waiting</span><b style="color:'+(st.waiting?'#c47c00':'var(--green)')+'">'+st.waiting+'</b><span class="ur">دفتر میں انتظار</span></div></div>'+
+ '<div class="tiles"><div class="tile tl1"><i>📅</i><span>Today</span><b>'+st.today+'</b><span class="ur">آج</span></div><div class="tile tl2"><i>🗓️</i><span>This month</span><b>'+st.month+'</b><span class="ur">اس مہینے</span></div><div class="tile tl3"><i>⏳</i><span>Waiting</span><b style="color:'+(st.waiting?'#c47c00':'var(--green)')+'">'+st.waiting+'</b><span class="ur">دفتر میں انتظار</span></div></div>'+
  '<div class="act" style="grid-template-columns:1fr"><button class="big" id="newT" style="flex-direction:row;gap:10px;padding:18px">➕ New trip <span class="ur">نئی ٹرپ</span></button></div>'+qHtml()+
  '<button class="pdfbtn" id="myPdf"><span class="ic">📄</span><span><b>My trips PDF</b><span class="ur">مہینے کی ٹرپس کی پی ڈی ایف بنائیں</span></span><span class="ar">›</span></button>'+
  '<div class="sect"><b>My trips</b><span class="ur" style="font-size:12px;color:var(--mut)">میری ٹرپس</span></div>'+(d.trips.length?d.trips.map(function(t){return tripCard(t,t.id)}).join(''):'<div class="card center" style="color:var(--mut)">No trips yet. Press <b>New trip</b>.<br><span class="ur">ابھی کوئی ٹرپ نہیں</span></div>')+
@@ -429,8 +454,8 @@ function review(){var p=payload();
  if(!p.trp&&!F.okNoT)return dlg('No TRP number?','The office needs the TRP number. Write it if you have it.',[{k:'w',l:'✏️ Write TRP',c:'navy'},{k:'ok',l:'Send without TRP',c:'ghost'}]).then(function(k){if(k==='ok'){F.okNoT=1;review()}else $('#trp').focus()});
  var t={date:p.date,route:p.route,truck:p.truck,item:p.item,size:p.size,c:p.c,c40:p.c40.split('').map(function(n){return'C'+n}).join('+'),trp:p.trp?'TRP-'+p.trp:'',trp2:p.trp2?'TRP-'+p.trp2:'',note:p.note};
  dlg(F.id?'Save this correction?':'Send this trip?','<span class="ur">ایک بار چیک کر لیں</span><div class="sum" style="margin-top:6px">'+sumRows(t)+(F.pics.length?'<span>Photos</span><b>📷 '+F.pics.length+' attached</b>':'')+'</div>',[{k:1,l:F.id?'💾 Yes, save':'✔ Yes, send',c:''},{k:0,l:'✏️ Change something',c:'ghost'}]).then(function(k){if(k)send(p)})}
-function upPics(t){var L=(t.imgs||[]).slice(),ids=(t.photos||[]).slice();
- return L.reduce(function(pr,x){return pr.then(function(){return call('uploadPhoto',A.tok,x.img).then(function(r){if(r&&r.ok){ids.push(r.photo);t.imgs=t.imgs.filter(function(y){return y!==x})}})})},Promise.resolve()).then(function(){t.photos=ids;return t})}
+function upPics(t){var L=(t.imgs||[]).slice(),ids=(t.photos||[]).slice(),got=L.map(function(){return ''});
+ return Promise.all(L.map(function(x,k){return call('uploadPhoto',A.tok,x.img).then(function(r){if(r&&r.ok){got[k]=r.photo;t.imgs=t.imgs.filter(function(y){return y!==x})}})})).then(function(){t.photos=ids.concat(got.filter(String));return t})}
 function send(p){if(!F.id&&!F.cid){F.cid='T'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();p.cid=F.cid}
  busy(1,F.id?'Saving…':'Sending to office…');
  var up=navigator.onLine?upPics(p):Promise.resolve(p);
@@ -440,15 +465,22 @@ function send(p){if(!F.id&&!F.cid){F.cid='T'+Date.now().toString(36).toUpperCase
    if(r.kind==='cd'){return dlg('Check container','<b style="font-size:22px">'+E(r.cont)+'</b><br><br>'+E(r.msg),[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:''}]).then(function(k){if(k==='ok'){F.checked.push(r.cont);p.checked=F.checked;send(p)}})}
    var m={date:'#dt',trp:'#trp',trp2:'#trp2'}[r.field]||(/^c\d$/.test(r.field)?'#'+r.field:'');fail(r.msg,m);return}
   if(F.qi!=null){A.q.splice(F.qi,1);LS.set('queue',A.q)}
+  if(!r.same)localTrip(p,r,F.id);
   done(F.id?'Correction saved':'Trip sent to office',r.same?'Nothing was changed.':'')})
  .catch(function(e){busy(0);if(netErr(e))return;
   if(F.id){fail('No internet. Corrections need internet – try again.');return}
   if(F.qi!=null){A.q[F.qi]={cid:p.cid,t:p};}else A.q.push({cid:p.cid,t:p});var lost=false;
   if(!LS.set('queue',A.q)){A.q.forEach(function(x){if(x.t.imgs&&x.t.imgs.length){x.t.imgs=[];lost=true}});LS.set('queue',A.q)}
   done('Saved on your phone','No internet now. It will be sent by itself when internet comes. Keep the app open or open it again later.'+(lost?' (Phone memory is full – the photos could not be kept, only the numbers.)':(p.imgs||[]).length?' The photos go with it.':''),true)})}
+function localTrip(p,r,eid){try{var d=A.data;if(!d||!r||r.again)return;var c40=String(p.c40||'').split('').map(function(n){return'C'+n}).join('+');
+ var o={id:eid||r.id,sent:todayDXB()+' '+new Date().toTimeString().slice(0,8),driver:d.name,truck:p.truck,date:p.date,route:p.route,item:p.item,size:p.size,c:(p.c||[]).filter(String),c40:c40,trp:p.trp?'TRP-'+p.trp:'',trp2:p.trp2?'TRP-'+p.trp2:'',note:p.note||'',photo:(p.photos||[]).length?'1':'',canEdit:true};
+ var st=d.stats=d.stats||{today:0,month:0,waiting:0};
+ if(eid){d.trips=d.trips.map(function(t){if(t.id!==eid)return t;o.status=t.status==='NEW'||t.status==='REJECTED'?'NEW':'CHANGED';o.photo=o.photo||t.photo;o.sent=t.sent;return o})}
+ else{o.status='NEW';d.trips.unshift(o);var td=todayDXB();if(o.date===td)st.today++;if(o.date.slice(0,7)===td.slice(0,7))st.month++;st.waiting++}
+ LS.set('data',d)}catch(e){}}
 function done(title,sub,warn){A.view='done';
  $('#app').innerHTML=header()+'<main class="center"><div class="card" style="padding:26px 18px"><div class="okbig">'+(warn?'📶':'✅')+'</div><h2 style="margin:6px 0 2px">'+E(title)+'</h2><div class="ur" style="font-size:16px;color:var(--navy)">'+(warn?'فون میں محفوظ – انٹرنیٹ آنے پر چلی جائے گی':'ٹرپ دفتر پہنچ گئی، شکریہ')+'</div><p style="color:var(--mut)">'+E(sub||'Thank you!')+'</p></div><button class="big" id="nx">➕ Next trip · <span class="ur">اگلی ٹرپ</span></button><div style="height:12px"></div><button class="big ghost" id="hm">My trips · <span class="ur">میری ٹرپس</span></button></main>';
- $('#nx').onclick=function(){openForm(null)};$('#hm').onclick=start}
+ $('#nx').onclick=function(){openForm(null)};$('#hm').onclick=start;setTimeout(function(){if(navigator.onLine&&A.tok)call('boot',A.tok).then(function(d){A.data=d;LS.set('data',d);if(A.view==='home')home()}).catch(function(){})},400)}
 
 /* ===== offline queue ===== */
 function openQueued(i){var x=A.q[i];if(!x)return;var t=x.t;
