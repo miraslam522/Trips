@@ -222,6 +222,13 @@ h3.done .num{background:var(--green)}
 .trip.t2 .l2 .tq{background:#eef4ff;color:#1a4a85}.trip.t2 .l2 .ph{background:#e9f8ef}
 .trip.t2 .onote{margin-top:7px;color:#a11d1d;font-weight:700;font-size:13.5px;background:#fff1f1;border-radius:8px;padding:5px 8px}
 .trip.t2 .onote.ok{color:#0f3d5e;background:#eaf3ff}
+/* v17 form: route first, photo required */
+.sec.srt{border:2px solid #f2b632;background:linear-gradient(180deg,#fffaf0,#fff)}.sec.srt.done{border-color:#bfe3cc;background:#fff}
+.rpick.big1{min-height:64px}.rpick.big1 b{font-size:19px}.rpick.big1.empty{border-color:#f2b632;background:#fff8e6}
+.hd .r.req{background:#fde8e8;color:#b42318;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.hd.ok .r.req{background:#e3f6ec;color:#16794a}
+.sec.need{border:2px dashed #e7a3a3}
+.seg.itm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seg.itm button{height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 4px;line-height:1.2}.seg.itm button b{font-size:15px}.seg.itm button .ur{font-size:12.5px;font-weight:600;opacity:.85;line-height:1.7}
+.ihint{margin-top:8px;font-size:13px;font-weight:700;color:#1a5a85}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card{border:1px solid #e3ebf2}
 </style>
@@ -363,37 +370,36 @@ function urI(x){var k=String(x||'').toUpperCase().trim();return (A.data&&A.data.
 function urR(r){return A.data&&A.data.routesUr&&A.data.routesUr[r]||''}
 function cap(en,ur){return '<div class="cap">'+en+' <span class="ur">'+ur+'</span></div>'}
 function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.item);
- var ok1=F.date&&F.truck,ok2=F.route&&F.item&&(bog||F.size),okc=F.c.some(function(c){return contState(c)[0]==='ok'});
+ var needPic=d.scan!==false&&!editing,okR=!!F.route,ok1=F.date&&F.truck&&F.item,okP=F.pics.length>0,okc=F.c.some(function(c){return contState(c)[0]==='ok'});
  var MAXP=5,eir=F.pics.filter(function(x){return x.eir})[0],extra=F.pics.filter(function(x){return !x.eir});
  var scan=d.scan===false?'':(eir?'<div class="shot"><img src="'+eir.thumb+'"><div class="t">'+(eir.id?'✔ EIR photo saved':'📶 EIR photo kept on phone')+'<small>'+E(F.scanInfo||'Write the numbers below.')+'</small><small class="ur">نمبر نیچے خود لکھیں</small></div><button id="reshot">Retake</button></div>':
-  '<button class="scan" id="shoot"><span class="ic">📷</span><span><b>Take photo of EIR</b><span class="ur">EIR کی تصویر لیں – تصویر دفتر کو چلی جائے گی</span><small>Optional · the photo goes to the office with the trip</small></span></button>')+
+  '<button class="scan" id="shoot"><span class="ic">📷</span><span><b>Take photo of EIR</b><span class="ur">EIR کی تصویر لیں – تصویر دفتر کو چلی جائے گی</span><small>EIR or container photo · goes to the office with the trip</small></span></button>')+
   '<div class="pics">'+extra.map(function(x){var k=F.pics.indexOf(x);return '<div class="pic"><img src="'+x.thumb+'"><span>'+(x.id?'✔':'📶')+'</span><button data-rp="'+k+'">✕</button></div>'}).join('')+
   (F.pics.length<MAXP?'<button class="addpic" id="addPic">📷 ＋ Container photo'+(extra.length?' ('+extra.length+')':'')+'<span class="ur">کنٹینر کی تصویر</span></button>':'')+'</div>'+
   '<input type="file" id="cam2" accept="image/*" capture="environment" style="display:none">'+'<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">';
  $('#app').innerHTML=header('<button class="back" id="bk">✕ Close</button>')+'<main>'+(editing?'<div class="notice b">✏️ Correcting trip · <span class="ur">ٹرپ درست کریں</span></div>':'')+
- (scan?'<div style="margin-bottom:14px">'+scan+'</div>':'')+
  '<div class="fx">'+
- '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">1</span>Date &amp; truck<span class="ur">تاریخ اور گاڑی</span></div><div class="g2">'+
+ '<div class="sec srt'+(okR?' done':'')+'"><div class="hd'+(okR?' ok':'')+'"><span class="n">1</span>Route<span class="ur">روٹ – کہاں سے کہاں</span><span class="r req">required</span></div>'+
+  '<button type="button" id="rt" class="rpick big1'+(F.route?'':' empty')+'">'+(F.route?'<b>'+E(F.route)+'</b>'+(urR(F.route)?'<span class="ur">'+E(urR(F.route))+'</span>':''):'<b>👉 Choose route…</b><span class="ur">پہلے روٹ چنیں</span>')+'</button></div>'+
+ '<div class="sec"><div class="hd'+(ok1?' ok':'')+'"><span class="n">2</span>Date, truck &amp; item<span class="ur">تاریخ، گاڑی اور سامان</span></div><div class="g2">'+
   '<div class="fld">'+cap('Date','تاریخ')+'<input type="date" id="dt" max="'+d.today+'" value="'+E(F.date)+'"></div>'+
-  '<div class="fld">'+cap('Truck','گاڑی')+'<button type="button" id="trk" class="rpick'+(d.trucks.length<2?' one':'')+'" style="min-height:50px;padding-top:12px"><b>'+E(F.truck||'Truck')+'</b></button></div></div></div>'+
- '<div class="sec"><div class="hd'+(ok2?' ok':'')+'"><span class="n">2</span>Route &amp; item<span class="ur">روٹ اور سامان</span></div>'+
-  '<div class="fld" style="margin-bottom:10px">'+cap('Route','روٹ')+'<button type="button" id="rt" class="rpick'+(F.route?'':' empty')+'">'+(F.route?'<b>'+E(F.route)+'</b>'+(urR(F.route)?'<span class="ur">'+E(urR(F.route))+'</span>':''):'<b>Choose route…</b><span class="ur">روٹ چنیں</span>')+'</button></div>'+
-  '<div class="fld">'+cap('Item','آئٹم')+'<button type="button" id="it" class="rpick'+(F.item?'':' empty')+'">'+(F.item?'<b>'+E(F.item)+'</b>'+(urI(F.item)?'<span class="ur">'+E(urI(F.item))+'</span>':''):'<b>Choose item…</b><span class="ur">آئٹم چنیں</span>')+'</button></div>'+
-  (bog?'':'<div style="margin-top:10px">'+cap('Size','سائز')+'</div><div class="seg">'+d.sizes.map(function(z){return'<button class="'+(F.size===z?'on':'')+'" data-size="'+E(z)+'">'+E(z)+'</button>'}).join('')+'</div>')+'</div>'+
- '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">3</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
+  '<div class="fld">'+cap('Truck','گاڑی')+'<button type="button" id="trk" class="rpick'+(d.trucks.length<2?' one':'')+'" style="min-height:50px;padding-top:12px"><b>'+E(F.truck||'Truck')+'</b></button></div></div>'+
+  '<div class="fld" style="margin-top:10px">'+cap('Item','آئٹم')+'<div class="seg itm">'+d.items.map(function(z){return'<button class="'+(F.item===z?'on':'')+'" data-item="'+E(z)+'"><b>'+E(z)+'</b>'+(urI(z)?'<span class="ur">'+E(urI(z))+'</span>':'')+'</button>'}).join('')+'</div></div>'+
+  '<div class="ihint">'+(bog?'BOGGIE = 2 containers · <span class="ur">دو کنٹینر</span>':F.item?'1 container · <span class="ur">ایک کنٹینر</span>':'')+'</div></div>'+
+ (scan?'<div class="sec'+(needPic&&!okP?' need':'')+'"><div class="hd'+(okP?' ok':'')+'"><span class="n">3</span>Photo<span class="ur">EIR / کنٹینر کی تصویر</span>'+(needPic?'<span class="r req">required</span>':'')+'</div>'+scan+'</div>':'')+
+ '<div class="sec"><div class="hd'+(okc?' ok':'')+'"><span class="n">'+(scan?4:3)+'</span>Container'+(F.c.length>1?'s':'')+'<span class="ur">کنٹینر نمبر</span><span class="r">'+(bog?'tap 40 FT if 40 FT':'4 letters + 7 numbers')+'</span></div>'+
   F.c.map(function(c,i){return'<div class="ct" id="cr'+i+'"><div class="box"><span>'+(i+1)+'</span><input id="c'+i+'" value="'+E(c)+'" placeholder="Container no." autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14"><i id="ci'+i+'"></i></div>'+(bog?'<button class="t40'+(F.c40.indexOf(String(i+1))>=0?' on':'')+'" data-t40="'+(i+1)+'">40 FT</button>':'')+(i>0?'<button class="x" data-rc="'+i+'">✕</button>':'')+'</div><div class="msg" id="cs'+i+'"></div>'}).join('')+
   (F.c.length<4?'<button class="lnk" id="addC">＋ Add container '+(F.c.length+1)+' <span class="ur">اور کنٹینر</span></button>':'')+'</div>'+
- '<div class="sec"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">4</span>TRP number<span class="ur">ٹی آر پی نمبر</span><span class="r">Trip ID</span></div>'+
+ '<div class="sec"><div class="hd'+(F.trp.length>=4?' ok':'')+'"><span class="n">'+(scan?5:4)+'</span>TRP number<span class="ur">ٹی آر پی نمبر</span><span class="r">Trip ID</span></div>'+
   '<div class="tp" id="tw1"><b>TRP-</b><input id="trp" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp)+'" placeholder="numbers" maxlength="9"></div>'+
   (F.showT2?'<div style="margin-top:10px">'+cap('TRP 2','دوسرا ٹی آر پی')+'</div><div class="ct"><div class="tp" id="tw2" style="flex:1"><b>TRP-</b><input id="trp2" inputmode="numeric" pattern="[0-9]*" value="'+E(F.trp2)+'" placeholder="numbers" maxlength="9"></div><button class="x" id="rmT2">✕</button></div>':'')+
   (F.showT2?'':'<button class="lnk" id="addT" style="margin-top:6px">＋ Add TRP 2 <span class="ur">دوسرا ٹی آر پی</span></button>')+'</div>'+
- '<div class="sec"><div class="hd"><span class="n">5</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
+ '<div class="sec"><div class="hd"><span class="n">'+(scan?6:5)+'</span>Note<span class="ur">نوٹ</span><span class="r">optional</span></div><input class="note" id="note" value="'+E(F.note)+'" maxlength="150" placeholder="Seal no, problem, waiting time…"></div>'+
  '</div><div id="fmsg"></div><div class="sendbar"><button class="big" id="go">'+(editing?'💾 Save correction · <span class="ur">محفوظ کریں</span>':'✔ Check &amp; send · <span class="ur">بھیجیں</span>')+'</button></div></main>';
  $('#bk').onclick=function(){dlg('Close without sending?','What you wrote will be lost. <span class="ur">لکھا ہوا ختم ہو جائے گا</span>',[{k:1,l:'Yes, close',c:'navy'},{k:0,l:'No, stay',c:'ghost'}]).then(function(k){if(k)home()})};
  $('#trk').onclick=function(){if(A.data.trucks.length<2){toast('This is your truck. For another truck call the office. · دوسری گاڑی کے لیے دفتر کو فون کریں',3500);return}pickList('Choose truck','گاڑی چنیں',A.data.trucks,function(){return ''},F.truck,function(v){F.truck=v;drawForm()})};
  $('#dt').onchange=function(){F.date=this.value;drawForm()};
  $('#rt').onclick=function(){pickList('Choose route','روٹ چنیں',A.data.routes,urR,F.route,function(v){F.route=v;LS.set('lastRoute',v);drawForm()})};
- $('#it').onclick=function(){pickList('Choose item','آئٹم چنیں',A.data.items,urI,F.item,function(v){F.item=v;drawForm()})};
  if($('#shoot'))$('#shoot').onclick=function(){$('#cam').click()};
  if($('#reshot'))$('#reshot').onclick=function(){$('#cam').click()};
  if($('#cam'))$('#cam').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)scanPhoto(f)};
@@ -403,7 +409,7 @@ function drawForm(){A.view='form';var d=A.data,editing=!!F.id,bog=/BOG/i.test(F.
  if($('#rmT2'))$('#rmT2').onclick=function(){F.showT2=false;F.trp2='';drawForm()};
  if($('#addC'))$('#addC').onclick=function(){F.c.push('');drawForm();$('#c'+(F.c.length-1)).focus()};
  document.querySelector('main').onclick=function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset;
-  if(s.size){F.size=s.size;drawForm()}
+  if(s.item){F.item=s.item;F.size='';if(/BOG/i.test(s.item)&&F.c.length<2)F.c.push('');drawForm()}
   else if(s.t40){var i=F.c40.indexOf(s.t40);if(i>=0)F.c40.splice(i,1);else F.c40.push(s.t40);drawForm()}
   else if(s.rp){F.pics.splice(+s.rp,1);drawForm()}
   else if(s.rc){var n=+s.rc;F.c.splice(n,1);F.c40=F.c40.filter(function(x){return +x!==n+1}).map(function(x){return +x>n+1?String(+x-1):x});drawForm()}};
@@ -436,11 +442,12 @@ function scanPhoto(file){busy(1,'Saving photo… · تصویر محفوظ ہو �
 function payload(){var c=F.c.map(normC).filter(String);return{cid:F.cid,date:F.date,route:F.route,item:F.item,size:/BOG/i.test(F.item)?'':F.size,truck:F.truck,c:c,c40:F.c40.filter(function(x){return +x<=c.length}).sort().join(''),trp:F.trp,trp2:F.showT2?F.trp2:'',note:F.note,checked:F.checked,second:F.second||[],photos:F.pics.filter(function(x){return x.id}).map(function(x){return x.id}),imgs:F.pics.filter(function(x){return !x.id&&x.img}).map(function(x){return {img:x.img,thumb:x.thumb,eir:x.eir?1:0}})}}
 function fail(msg,where){$('#fmsg').innerHTML='<div class="notice r">⚠ '+E(msg)+'</div>';var el=where&&$(where);(el||$('#fmsg')).scrollIntoView({behavior:'smooth',block:'center'});if(el&&el.focus)setTimeout(function(){el.focus()},300)}
 function review(){var p=payload();
- if(!p.date)return fail('Choose the date (step 1).');
- if(!p.route)return fail('Choose the route (step 2).');
+ var nP=A.data.scan!==false&&!F.id;
+ if(!p.route)return fail('Choose the route first (step 1). · پہلے روٹ چنیں','#rt');
+ if(!p.date)return fail('Choose the date (step 2).');
  if(!p.item)return fail('Choose the item (step 2).');
- if(!/BOG/i.test(p.item)&&!p.size)return fail('Choose the container size (step 2).');
- if(!p.c.length)return fail('Write the container number (step 3).','#c0');
+ if(nP&&!F.pics.length)return fail('Take a photo of the EIR or the container (step 3). · تصویر لازمی ہے','#shoot');
+ if(!p.c.length)return fail('Write the container number. · کنٹینر نمبر لکھیں','#c0');
  for(var i=0;i<p.c.length;i++){var s=contState(p.c[i]);if(s[0]!=='ok'&&!(s[1].indexOf('wrong')>=0&&F.checked.indexOf(p.c[i])>=0)){
   if(s[1].indexOf('wrong')>=0)return dlg('Check container '+(i+1),'<b style="font-size:22px;letter-spacing:.05em">'+E(p.c[i])+'</b><br><br>The last number does not match – usually one letter or number is wrong. Please look at the container again.<br><span class="ur">نمبر غلط لگ رہا ہے، کنٹینر پر دوبارہ دیکھیں</span>',[{k:'fix',l:'✏️ I will fix it',c:'navy'},{k:'ok',l:'I checked – it is correct',c:'ghost'}]).then(function(k){if(k==='ok'){F.checked.push(p.c[i]);review()}else{var el=$('#c'+i);el.focus();el.scrollIntoView({block:'center'})}});
   return fail('Container '+(i+1)+': '+s[1],'#c'+i)}}
